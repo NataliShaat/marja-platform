@@ -1,0 +1,1127 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مرجع | المركز الرقمي السيادي للبصمة الكربونية</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --g1:#1A6B3C;--g2:#215C35;--g3:#EAF2EC;--g4:#C5DDC9;
+  --navy:#162236;--navy2:#1D2E45;--n3:#F0F3F7;
+  --gold:#9E7520;--gd2:#FDF5E3;
+  --w:#FFFFFF;--off:#F5F7FA;--lt:#ECEEF2;
+  --bd:#D4D9E5;--bd2:#B2BBC9;
+  --t1:#0D1720;--t2:#374E65;--t3:#7589A0;
+  --red:#B52B2B;--r2:#FCEAEA;--r3:#F2C1C1;
+  --amb:#9E6A00;--a2:#FEF4E0;--a3:#F0D9A0;
+  --blu:#1655A0;--b2:#EAF0FB;
+  --sb:264px;--tb:60px;
+}
+html,body{height:100%;overflow:hidden;font-size:13.5px}
+body{background:var(--off);color:var(--t1);font-family:'Segoe UI',Tahoma,Geneva,Arial,sans-serif;line-height:1.55}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--lt)}
+::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:2px}
+::-webkit-scrollbar-thumb:hover{background:var(--g1)}
+#app{display:flex;height:100vh;overflow:hidden}
+#sidebar{width:var(--sb);background:var(--navy);flex-shrink:0;display:flex;flex-direction:column;z-index:200}
+#main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+#topbar{height:var(--tb);background:var(--w);border-bottom:2px solid var(--g1);display:flex;align-items:center;padding:0 22px;gap:10px;flex-shrink:0}
+html[dir=rtl] #topbar{flex-direction:row-reverse}html[dir=ltr] #topbar{flex-direction:row}
+#content{flex:1;overflow-y:auto;padding:20px 24px}
+.screen{display:none}.screen.active{display:block}
+
+/* SIDEBAR */
+.sbb{padding:15px 17px;display:flex;align-items:center;gap:11px;flex-shrink:0;background:var(--navy2);border-bottom:1px solid rgba(255,255,255,0.08)}
+html[dir=rtl] .sbb{flex-direction:row}html[dir=ltr] .sbb{flex-direction:row}
+.limg{width:40px;height:40px;object-fit:contain;border-radius:0;background:transparent;padding:0;border:none;box-shadow:none}
+.sbn{font-size:20px;font-weight:800;color:#fff;letter-spacing:.3px}
+.sbs{font-size:9px;color:rgba(255,255,255,0.42);letter-spacing:1.5px;text-transform:uppercase;margin-top:3px}
+.sbsc{padding:13px 17px 4px;font-size:9px;color:rgba(255,255,255,0.32);text-transform:uppercase;letter-spacing:2px;font-weight:700}
+.nav{display:flex;align-items:center;gap:9px;padding:9px 17px;cursor:pointer;transition:all .16s;color:rgba(255,255,255,0.65);font-size:12.5px;font-weight:500;border-right:3px solid transparent}
+html[dir=rtl] .nav{border-right:3px solid transparent;border-left:none}
+html[dir=ltr] .nav{border-left:3px solid transparent;border-right:none}
+.nav:hover{background:rgba(255,255,255,0.055);color:#fff}
+.nav.on{background:rgba(26,107,60,0.28);color:#fff;font-weight:600;border-right-color:var(--g1)}
+html[dir=ltr] .nav.on{border-left-color:var(--g1);border-right-color:transparent}
+.nsq{width:5px;height:5px;background:rgba(255,255,255,0.25);border-radius:1px;flex-shrink:0}
+.nav.on .nsq{background:var(--g1)}
+.nc{background:var(--red);color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:10px;margin-inline-start:auto}
+.sbf{padding:11px 17px;border-top:1px solid rgba(255,255,255,0.08);font-size:10px;color:rgba(255,255,255,0.32);line-height:1.6}
+.ld{display:flex;align-items:center;gap:5px;margin-bottom:2px}
+.ldot{width:5px;height:5px;background:#3CB56A;border-radius:50%}
+
+/* TOPBAR */
+.obtn{display:flex;align-items:center;gap:7px;background:var(--off);border:1px solid var(--bd);padding:5px 13px;border-radius:5px;cursor:pointer;font-size:12.5px;color:var(--t2)}
+html[dir=rtl] .obtn{flex-direction:row}html[dir=ltr] .obtn{flex-direction:row}
+.otag{font-size:9px;background:var(--g3);color:var(--g1);padding:2px 7px;border-radius:2px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;border:1px solid var(--g4)}
+.tsp{flex:1}
+.tbr{display:flex;align-items:center;gap:7px}
+html[dir=rtl] .tbr{flex-direction:row}html[dir=ltr] .tbr{flex-direction:row}
+.lsw{display:flex;background:var(--off);border:1px solid var(--bd);border-radius:5px;overflow:hidden}
+.lb{padding:4px 12px;font-size:11.5px;font-weight:700;cursor:pointer;color:var(--t3);transition:all .14s;background:transparent;border:none;font-family:inherit}
+.lb.on{background:var(--g1);color:#fff}
+.tico{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid var(--bd);border-radius:5px;background:var(--off);cursor:pointer;font-size:12px;color:var(--t2);position:relative;font-weight:700;transition:all .14s}
+.tico:hover{border-color:var(--g1);color:var(--g1)}
+.ndot{position:absolute;top:5px;right:5px;width:6px;height:6px;background:var(--red);border-radius:50%;border:1.5px solid #fff}
+html[dir=rtl] .ndot{right:auto;left:5px}
+.ebtn{display:flex;align-items:center;gap:5px;background:var(--g1);color:#fff;padding:7px 16px;border-radius:5px;font-size:12px;font-weight:700;cursor:pointer;border:none;font-family:inherit;transition:all .17s;white-space:nowrap}
+.ebtn:hover{background:var(--g2)}
+.uav{width:33px;height:33px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;cursor:pointer;border:2px solid var(--g4)}
+
+/* PAGE ELEMENTS */
+.phd{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px}
+html[dir=rtl] .phd{flex-direction:row-reverse}html[dir=ltr] .phd{flex-direction:row}
+.ptit{font-size:19px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.psub{font-size:12px;color:var(--t3)}
+.pacts{display:flex;gap:7px}
+html[dir=rtl] .pacts{flex-direction:row-reverse}html[dir=ltr] .pacts{flex-direction:row}
+
+/* HERO */
+.hero{background:linear-gradient(140deg,var(--navy) 0%,var(--navy2) 55%,#1A3A58 100%);border-radius:8px;padding:24px 28px;margin-bottom:18px;color:#fff;position:relative;overflow:hidden;border:1px solid var(--navy2)}
+.hero::before{content:'';position:absolute;top:0;right:0;bottom:0;width:160px;background:linear-gradient(90deg,transparent,rgba(26,107,60,0.18));pointer-events:none}
+html[dir=ltr] .hero::before{right:0;left:auto}html[dir=rtl] .hero::before{left:0;right:auto}
+.hh1{font-size:19px;font-weight:800;line-height:1.35;margin-bottom:7px}
+.hp{font-size:12px;color:rgba(255,255,255,0.65);line-height:1.7;max-width:550px}
+.hstats{display:flex;gap:26px;margin-top:18px;padding-top:15px;border-top:1px solid rgba(255,255,255,0.1);flex-wrap:wrap}
+html[dir=rtl] .hstats{flex-direction:row}html[dir=ltr] .hstats{flex-direction:row}
+.hst{display:flex;flex-direction:column;gap:2px}
+.hstv{font-size:20px;font-weight:900;color:#fff;letter-spacing:-.5px}
+.hstl{font-size:9.5px;color:rgba(255,255,255,0.48);text-transform:uppercase;letter-spacing:.8px}
+
+/* KPI */
+.kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:18px}
+.kcard{background:var(--w);border:1px solid var(--bd);border-radius:8px;padding:15px 17px;transition:all .2s;position:relative;overflow:hidden}
+.kcard:hover{border-color:var(--g4);box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.kcard::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--kc,var(--g1))}
+.ktop{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:9px}
+html[dir=rtl] .ktop{flex-direction:row-reverse}html[dir=ltr] .ktop{flex-direction:row}
+.klbl{font-size:10px;color:var(--t3);font-weight:600;text-transform:uppercase;letter-spacing:.5px;line-height:1.4}
+.ktr{font-size:10px;font-weight:700;padding:2px 7px;border-radius:2px;white-space:nowrap;flex-shrink:0}
+.tdn{color:var(--g1);background:var(--g3);border:1px solid var(--g4)}
+.tup{color:var(--red);background:var(--r2);border:1px solid var(--r3)}
+.tfl{color:var(--amb);background:var(--a2);border:1px solid var(--a3)}
+.kval{font-size:24px;font-weight:900;color:var(--navy);letter-spacing:-.5px;margin-bottom:2px}
+.kunit{font-size:10.5px;color:var(--t3);margin-inline-start:2px;font-weight:500}
+.kdesc{font-size:11px;color:var(--t2)}
+.kbar{height:3px;background:var(--lt);border-radius:2px;margin-top:9px;overflow:hidden}
+.kfill{height:100%;background:var(--kc,var(--g1));border-radius:2px}
+
+/* RISK BADGE inside KPI */
+.kbad{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:2px;margin-top:4px}
+.kbad-r{background:var(--r2);color:var(--red);border:1px solid var(--r3)}
+.kbad-a{background:var(--a2);color:var(--amb);border:1px solid var(--a3)}
+.kbad-g{background:var(--g3);color:var(--g1);border:1px solid var(--g4)}
+
+/* CARD */
+.card{background:var(--w);border:1px solid var(--bd);border-radius:8px;padding:18px}
+.chd{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:13px}
+html[dir=rtl] .chd{flex-direction:row-reverse}html[dir=ltr] .chd{flex-direction:row}
+.ctit{font-size:13px;font-weight:700;color:var(--navy)}
+.csub{font-size:11px;color:var(--t3);margin-top:2px}
+.cbdg{font-size:10px;color:var(--g1);background:var(--g3);padding:2px 9px;border-radius:2px;border:1px solid var(--g4);white-space:nowrap;font-weight:700}
+.cbdgr{font-size:10px;color:var(--red);background:var(--r2);padding:2px 9px;border-radius:2px;border:1px solid var(--r3);white-space:nowrap;font-weight:700}
+
+/* CHART WRAPPER - critical for sizing */
+.chw{position:relative;width:100%}
+.chw canvas{position:absolute;top:0;left:0;right:0;bottom:0;width:100%!important;height:100%!important}
+
+/* RISK SECTION */
+.risk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.risk-item{background:var(--off);border:1px solid var(--bd);border-radius:6px;padding:12px 14px;border-left:4px solid transparent}
+html[dir=rtl] .risk-item{border-left:none;border-right:4px solid transparent}
+.risk-item.crit{border-left-color:var(--red)}
+html[dir=rtl] .risk-item.crit{border-right-color:var(--red)}
+.risk-item.warn{border-left-color:var(--amb)}
+html[dir=rtl] .risk-item.warn{border-right-color:var(--amb)}
+.risk-item.good{border-left-color:var(--g1)}
+html[dir=rtl] .risk-item.good{border-right-color:var(--g1)}
+.rit{font-size:11.5px;font-weight:700;color:var(--navy);margin-bottom:2px}
+.rid{font-size:11px;color:var(--t2);line-height:1.5}
+.risev{display:inline-flex;align-items:center;font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:2px;margin-bottom:5px}
+.rs-crit{background:var(--r2);color:var(--red);border:1px solid var(--r3)}
+.rs-warn{background:var(--a2);color:var(--amb);border:1px solid var(--a3)}
+.rs-good{background:var(--g3);color:var(--g1);border:1px solid var(--g4)}
+
+/* TARGET PROGRESS */
+.tprog{background:var(--off);border:1px solid var(--bd);border-radius:6px;padding:14px 16px;margin-top:12px}
+.tptit{font-size:11.5px;font-weight:700;color:var(--navy);margin-bottom:10px}
+.tprow{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+html[dir=rtl] .tprow{flex-direction:row-reverse}html[dir=ltr] .tprow{flex-direction:row}
+.tplbl{font-size:11px;color:var(--t2);min-width:160px}
+.tpbar{flex:1;height:7px;background:var(--lt);border-radius:3px;overflow:hidden;border:1px solid var(--bd)}
+.tpfill{height:100%;border-radius:3px}
+.tpval{font-size:11.5px;font-weight:700;min-width:36px;text-align:right}
+html[dir=rtl] .tpval{text-align:left}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th{background:var(--off);color:var(--t3);font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:9px 13px;border-bottom:2px solid var(--bd);white-space:nowrap;text-align:inherit}
+.tbl td{padding:11px 13px;border-bottom:1px solid var(--lt);vertical-align:middle}
+.tbl tr:hover td{background:var(--off)}
+.tbl tr:last-child td{border-bottom:none}
+.bdg{display:inline-flex;align-items:center;padding:2px 8px;border-radius:2px;font-size:10.5px;font-weight:700;white-space:nowrap;border:1px solid transparent}
+.b-on{background:var(--g3);color:var(--g1);border-color:var(--g4)}
+.b-at{background:var(--a2);color:var(--amb);border-color:var(--a3)}
+.b-cr{background:var(--r2);color:var(--red);border-color:var(--r3)}
+.rl{color:var(--g1);font-weight:700;font-size:11.5px}
+.rm{color:var(--amb);font-weight:700;font-size:11.5px}
+.rh{color:var(--red);font-weight:700;font-size:11.5px}
+.cnm{font-size:13px;font-weight:600;color:var(--navy)}
+.csc{font-size:10px;color:var(--t3)}
+.pb{width:60px;height:4px;background:var(--lt);border-radius:2px;overflow:hidden;border:1px solid var(--bd)}
+.pbf{height:100%;border-radius:2px}
+
+/* SUMMARY BAR */
+.sbar{display:flex;background:var(--w);border:1px solid var(--bd);border-radius:8px;overflow:hidden;margin-bottom:12px}
+html[dir=rtl] .sbar{flex-direction:row-reverse}html[dir=ltr] .sbar{flex-direction:row}
+.si{display:flex;align-items:center;gap:9px;padding:11px 17px;border-right:1px solid var(--bd);flex:1}
+html[dir=rtl] .si{border-right:none;border-left:1px solid var(--bd)}
+.si:last-child{border:none}
+.sdot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.sv{font-size:15px;font-weight:800;color:var(--navy)}
+.sl{font-size:10px;color:var(--t3)}
+.sbox{display:flex;align-items:center;gap:9px;background:var(--w);border:1px solid var(--bd);border-radius:5px;padding:8px 14px;margin-bottom:12px;transition:border-color .18s}
+.sbox:focus-within{border-color:var(--g1)}
+.sbox input{flex:1;background:transparent;border:none;outline:none;color:var(--t1);font-size:12.5px;font-family:inherit}
+.sbox input::placeholder{color:var(--t3)}
+.slbl{color:var(--t3);font-size:10.5px;font-weight:700;white-space:nowrap}
+
+/* BACK BUTTON & CO HEADER */
+.bbtn{display:inline-flex;align-items:center;gap:6px;color:var(--g1);font-size:12px;font-weight:700;cursor:pointer;padding:5px 12px;border:1px solid var(--g4);border-radius:4px;background:var(--g3);margin-bottom:15px;transition:all .17s}
+.bbtn:hover{background:var(--g1);color:#fff}
+html[dir=rtl] .bbtn{flex-direction:row-reverse}
+.cohdr{background:var(--w);border:1px solid var(--bd);border-radius:8px;padding:18px 22px;margin-bottom:14px;display:flex;align-items:center;gap:16px;border-top:3px solid var(--g1)}
+html[dir=rtl] .cohdr{flex-direction:row-reverse}html[dir=ltr] .cohdr{flex-direction:row}
+.colg{width:50px;height:50px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0;color:#fff;letter-spacing:.5px}
+.coinfo{flex:1}
+.conm{font-size:18px;font-weight:800;color:var(--navy);margin-bottom:2px}
+.cometa{font-size:11px;color:var(--t3);margin-bottom:5px}
+.costatrow{display:flex;gap:22px}
+html[dir=rtl] .costatrow{flex-direction:row-reverse}html[dir=ltr] .costatrow{flex-direction:row}
+.cost{text-align:center;padding:0 4px}
+.cosv{font-size:19px;font-weight:900;color:var(--navy)}
+.cosl{font-size:9.5px;color:var(--t3);text-transform:uppercase;letter-spacing:.5px}
+
+/* UTILS */
+.btn-p{background:var(--g1);color:#fff;padding:7px 15px;border-radius:4px;font-size:12px;font-weight:700;cursor:pointer;border:none;font-family:inherit;transition:all .17s;white-space:nowrap}
+.btn-p:hover{background:var(--g2)}
+.btn-s{background:var(--w);color:var(--t2);padding:7px 15px;border-radius:4px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--bd);font-family:inherit;transition:all .17s;white-space:nowrap}
+.btn-s:hover{border-color:var(--g1);color:var(--g1);background:var(--g3)}
+.stit{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:10px;padding-bottom:7px;border-bottom:1px solid var(--bd)}
+.mb14{margin-bottom:14px}.mb18{margin-bottom:18px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}
+.mt12{margin-top:12px}
+canvas{display:block}
+
+/* Portfolio summary card */
+.port-sum{background:var(--w);border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+.ps-hd{background:var(--navy);padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+html[dir=rtl] .ps-hd{flex-direction:row-reverse}html[dir=ltr] .ps-hd{flex-direction:row}
+.ps-title{font-size:12.5px;font-weight:700;color:#fff;letter-spacing:.3px}
+.ps-live{font-size:9px;color:#3CB56A;font-weight:700;letter-spacing:1px}
+.ps-body{padding:0}
+.ps-row{display:flex;align-items:center;justify-content:space-between;padding:9px 16px;border-bottom:1px solid var(--lt)}
+html[dir=rtl] .ps-row{flex-direction:row-reverse}html[dir=ltr] .ps-row{flex-direction:row}
+.ps-row:last-child{border-bottom:none}
+.ps-key{font-size:11.5px;color:var(--t2);font-weight:500}
+.ps-val{font-size:12.5px;font-weight:700;color:var(--navy)}
+.ps-val.grn{color:var(--g1)}.ps-val.red{color:var(--red)}.ps-val.amb{color:var(--amb)}
+.ps-sec{padding:7px 16px 3px;font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:1px;font-weight:700;background:var(--off);border-bottom:1px solid var(--bd);border-top:1px solid var(--bd)}
+
+/* Alert/ESG styles */
+.af-r{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}html[dir=rtl] .af-r{flex-direction:row-reverse}
+.afb{padding:4px 13px;border-radius:2px;border:1px solid var(--bd);background:var(--w);color:var(--t3);font-size:11.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:4px;font-family:inherit;transition:all .17s}
+.afb.on{border-color:var(--g1);color:var(--g1);background:var(--g3)}
+.afcnt{background:var(--lt);border-radius:10px;padding:1px 5px;font-size:9.5px;border:1px solid var(--bd)}
+.afb.on .afcnt{background:var(--g1);color:#fff;border-color:var(--g1)}
+.al-l{display:flex;flex-direction:column;gap:7px}
+.al{background:var(--w);border:1px solid var(--bd);border-radius:8px;padding:13px 16px;display:flex;align-items:flex-start;gap:11px;transition:border-color .18s}
+html[dir=rtl] .al{flex-direction:row-reverse}html[dir=ltr] .al{flex-direction:row}
+.al.cr{border-left:4px solid var(--red)}html[dir=rtl] .al.cr{border-left:none;border-right:4px solid var(--red)}
+.al.wn{border-left:4px solid var(--amb)}html[dir=rtl] .al.wn{border-left:none;border-right:4px solid var(--amb)}
+.al.inf{border-left:4px solid var(--blu)}html[dir=rtl] .al.inf{border-left:none;border-right:4px solid var(--blu)}
+.asev{width:26px;height:26px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;margin-top:1px}
+.atit{font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.adesc{font-size:11.5px;color:var(--t2);line-height:1.55;margin-bottom:5px}
+.afoot{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+html[dir=rtl] .afoot{flex-direction:row-reverse}html[dir=ltr] .afoot{flex-direction:row}
+.aco{font-size:9.5px;color:var(--navy);background:var(--n3);padding:2px 7px;border-radius:2px;font-weight:600;border:1px solid var(--bd)}
+.atime{font-size:9.5px;color:var(--t3)}
+.aact{margin-inline-start:auto;font-size:10.5px;font-weight:700;color:var(--g1);cursor:pointer;padding:3px 9px;border:1px solid var(--g4);border-radius:2px;background:var(--g3);white-space:nowrap}
+
+/* Goals, ESG etc */
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:13px}
+.gc{background:var(--w);border:1px solid var(--bd);border-radius:8px;padding:17px}
+.gc-hd{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+html[dir=rtl] .gc-hd{flex-direction:row-reverse}html[dir=ltr] .gc-hd{flex-direction:row}
+.gt{font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.gm{font-size:10.5px;color:var(--t3)}
+.gp{font-size:22px;font-weight:900;letter-spacing:-.5px}
+.gb{height:6px;background:var(--lt);border-radius:3px;overflow:hidden;margin:8px 0 6px;border:1px solid var(--bd)}
+.gbf{height:100%;border-radius:3px}
+.mss{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}html[dir=rtl] .mss{flex-direction:row-reverse}
+.ms{font-size:9.5px;padding:2px 7px;border-radius:2px;font-weight:600;border:1px solid}
+.ms1{background:var(--g3);color:var(--g1);border-color:var(--g4)}.ms0{background:var(--lt);color:var(--t3);border-color:var(--bd)}
+.ng{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;background:var(--w);border:2px dashed var(--g4);border-radius:8px;padding:24px;cursor:pointer;color:var(--g1);font-size:12.5px;font-weight:700;font-family:inherit;transition:all .18s}
+.ng:hover{background:var(--g3)}
+.tpl-g{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:15px}
+.tpl{background:var(--w);border:1px solid var(--bd);border-radius:8px;padding:13px 15px;cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:10px}
+.tpl:hover{border-color:var(--g1);background:var(--g3)}
+html[dir=rtl] .tpl{flex-direction:row}html[dir=ltr] .tpl{flex-direction:row}
+.ti2{width:33px;height:33px;border-radius:4px;background:var(--n3);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;color:var(--navy);flex-shrink:0}
+.tn{font-size:12px;font-weight:700;color:var(--navy);margin-bottom:2px}
+.td{font-size:10.5px;color:var(--t3)}
+.rl-l{display:flex;flex-direction:column;gap:7px;margin-bottom:15px}
+.ri{background:var(--w);border:1px solid var(--bd);border-radius:8px;padding:11px 15px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .17s}
+.ri:hover{border-color:var(--g4)}
+html[dir=rtl] .ri{flex-direction:row-reverse}html[dir=ltr] .ri{flex-direction:row}
+.ric{width:35px;height:35px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;flex-shrink:0;color:#fff}
+.rn{font-size:12.5px;font-weight:600;color:var(--navy);margin-bottom:2px}
+.rm2{font-size:10.5px;color:var(--t3)}
+.ract{display:flex;gap:4px;align-items:center}
+.rbdg{font-size:9.5px;padding:2px 7px;border-radius:2px;font-weight:700;border:1px solid}
+.rb1{background:var(--g3);color:var(--g1);border-color:var(--g4)}.rb2{background:var(--b2);color:var(--blu);border-color:rgba(22,85,160,0.2)}.rb3{background:var(--lt);color:var(--t3);border-color:var(--bd)}
+.dl{background:var(--w);border:1px solid var(--bd);border-radius:4px;padding:4px 11px;font-size:10.5px;font-weight:700;color:var(--navy);cursor:pointer;white-space:nowrap;transition:all .18s}
+.dl:hover{border-color:var(--g1);color:var(--g1)}
+.dc-s{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:15px}
+.ds{background:var(--w);border:1px solid var(--bd);border-radius:8px;padding:13px 15px}
+.dv{font-size:21px;font-weight:900;color:var(--navy);margin-bottom:2px;letter-spacing:-.5px}
+.dl2{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.5px}
+.src-l{display:flex;flex-direction:column;gap:7px}
+.sri{background:var(--w);border:1px solid var(--bd);border-radius:8px;padding:11px 15px;display:flex;align-items:center;gap:11px;transition:border-color .17s}
+html[dir=rtl] .sri{flex-direction:row-reverse}html[dir=ltr] .sri{flex-direction:row}
+.sico{width:35px;height:35px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;flex-shrink:0;color:#fff}
+.sin{font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:2px}
+.sim{font-size:10.5px;color:var(--t3)}
+.sst{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex-shrink:0}
+html[dir=rtl] .sst{align-items:flex-start}
+.cdot{width:6px;height:6px;border-radius:50%;display:inline-block;margin-inline-end:4px}
+.cok{background:#27AE60}.cwarn{background:var(--amb)}.cerr{background:var(--red)}
+.slbl2{font-size:11px;font-weight:700}
+.stime{font-size:10px;color:var(--t3)}
+.sl{display:grid;grid-template-columns:200px 1fr;gap:15px}
+.snv{background:var(--w);border:1px solid var(--bd);border-radius:8px;padding:7px;height:fit-content}
+.sni{display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:4px;cursor:pointer;color:var(--t2);font-size:12.5px;transition:all .17s;font-weight:500}
+.sni.on{color:var(--g1);background:var(--g3);font-weight:600}
+.sp{background:var(--w);border:1px solid var(--bd);border-radius:8px;padding:20px}
+.sp-s{margin-bottom:21px}
+.sp-t{font-size:10px;font-weight:700;color:var(--t3);margin-bottom:12px;padding-bottom:7px;border-bottom:1px solid var(--bd);text-transform:uppercase;letter-spacing:.8px}
+.sp-r{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--lt)}
+html[dir=rtl] .sp-r{flex-direction:row-reverse}html[dir=ltr] .sp-r{flex-direction:row}
+.sp-r:last-child{border:none}
+.spl{font-size:12.5px;color:var(--navy);font-weight:500}
+.spd{font-size:10.5px;color:var(--t3);margin-top:2px}
+.tgl{width:38px;height:21px;background:var(--bd2);border-radius:11px;position:relative;cursor:pointer;flex-shrink:0;transition:background .24s}
+.tgl.on{background:var(--g1)}.tglk{width:15px;height:15px;background:#fff;border-radius:50%;position:absolute;top:3px;left:3px;transition:transform .24s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tgl.on .tglk{transform:translateX(17px)}html[dir=rtl] .tgl.on .tglk{transform:translateX(-17px)}
+.gf{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--lt)}
+.gf:last-child{border:none}
+html[dir=rtl] .gf{flex-direction:row-reverse}html[dir=ltr] .gf{flex-direction:row}
+.gfn{font-size:11.5px;color:var(--t2);min-width:125px;font-weight:500}
+.gfb{flex:1;height:5px;background:var(--lt);border-radius:2px;overflow:hidden;border:1px solid var(--bd)}
+.gff{height:100%;border-radius:2px;background:var(--red)}
+.gfp{font-size:11.5px;font-weight:700;color:var(--red);min-width:30px;text-align:inline-end}
+</style>
+
+<script>
+window.chartRegistry = {};
+
+function safeChart(id, config){
+    const canvas = document.getElementById(id);
+    if(!canvas) return;
+
+    if(window.chartRegistry[id]){
+        try{
+            window.chartRegistry[id].destroy();
+        }catch(e){}
+    }
+
+    const ctx = canvas.getContext('2d');
+    window.chartRegistry[id] = new Chart(ctx, config);
+    return window.chartRegistry[id];
+}
+</script>
+
+</head>
+<body>
+<div id="app">
+<aside id="sidebar">
+  <div class="sbb">
+    <img src="data:image/png;base64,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" class="limg" alt="مرجع">
+    <div>
+      <div class="sbn">مرجع</div>
+      <div class="sbs"><span class="a">المركز الرقمي السيادي</span><span class="e" style="display:none">Sovereign Digital Centre</span></div>
+    </div>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding-bottom:10px">
+    <div class="sbsc"><span class="a">التحليل والرصد</span><span class="e" style="display:none">ANALYTICS</span></div>
+    <div class="nav on" onclick="go('dashboard',this)"><div class="nsq"></div><span><span class="a">لوحة القيادة</span><span class="e" style="display:none">Dashboard</span></span></div>
+    <div class="nav" onclick="go('subs',this)"><div class="nsq"></div><span><span class="a">الشركات التابعة</span><span class="e" style="display:none">Subsidiaries</span></span></div>
+    <div class="nav" onclick="go('gap',this)"><div class="nsq"></div><span><span class="a">تحليل الفجوات</span><span class="e" style="display:none">Gap Analysis</span></span></div>
+    <div class="sbsc"><span class="a">الإدارة والتقارير</span><span class="e" style="display:none">MANAGEMENT</span></div>
+    <div class="nav" onclick="go('goals',this)"><div class="nsq"></div><span><span class="a">أهداف الاستدامة</span><span class="e" style="display:none">Goals</span></span></div>
+    <div class="nav" onclick="go('esg',this)"><div class="nsq"></div><span><span class="a">تقارير ESG</span><span class="e" style="display:none">ESG Reports</span></span></div>
+    <div class="nav" onclick="go('data',this)"><div class="nsq"></div><span><span class="a">مركز البيانات</span><span class="e" style="display:none">Data Centre</span></span></div>
+    <div class="sbsc"><span class="a">النظام</span><span class="e" style="display:none">SYSTEM</span></div>
+    <div class="nav" onclick="go('alerts',this)"><div class="nsq"></div><span><span class="a">التنبيهات والمخاطر</span><span class="e" style="display:none">Alerts</span></span><span class="nc">8</span></div>
+    <div class="nav" onclick="go('settings',this)"><div class="nsq"></div><span><span class="a">الإعدادات</span><span class="e" style="display:none">Settings</span></span></div>
+  </div>
+  <div class="sbf">
+    <div class="ld"><span class="ldot"></span><span class="a">بيانات حية</span><span class="e" style="display:none">Live data</span></div>
+    <span class="a">صندوق الاستثمارات العامة &bull; نسخة تجريبية</span><span class="e" style="display:none">PIF &bull; Prototype Build</span>
+  </div>
+</aside>
+<div id="main">
+<header id="topbar">
+  <div class="obtn">
+    <span class="otag">PIF</span>
+    <span class="a">صندوق الاستثمارات العامة</span>
+    <span class="e" style="display:none">Public Investment Fund</span>
+    <span style="color:var(--t3);font-size:10px;margin-inline-start:2px">&#9660;</span>
+  </div>
+  <div class="tsp"></div>
+  <div class="tbr">
+    <div class="lsw">
+      <button id="lb-ar" class="lb on" onclick="setLang('ar')">AR</button>
+      <button id="lb-en" class="lb" onclick="setLang('en')">EN</button>
+    </div>
+    <div class="uav">م.أ</div>
+  </div>
+</header>
+<main id="content">
+
+<!-- ===== DASHBOARD ===== -->
+<div id="s-dashboard" class="screen active">
+<div class="hero">
+    <div class="hh1"><span class="a">منصة موحدة لمتابعة وتحليل الاستدامة والبصمة الكربونية</span><span class="e" style="display:none">Unified Platform for Carbon Footprint Monitoring and Sustainability Analysis</span></div>
+    <div class="hp"><span class="a">يُجسّد مرجع البنية الرقمية السيادية لرصد بيانات البصمة الكربونية وتحليلها وإعداد تقاريرها عبر محفظة صندوق الاستثمارات العامة، دعماً لتحقيق التزامات المملكة المناخية بموجب اتفاقية باريس واستراتيجية الحياد الكربوني 2060</span><span class="e" style="display:none">MARJA is the sovereign digital infrastructure for monitoring, analysing, and reporting carbon footprint data across the PIF portfolio, supporting the Kingdom's climate commitments under the Paris Agreement and the Net-Zero 2060 strategy</span></div>
+    <div class="hstats">
+      <div class="hst"><div class="hstv">47</div><div class="hstl"><span class="a">شركة تابعة</span><span class="e" style="display:none">Subsidiaries</span></div></div>
+      <div class="hst"><div class="hstv">487.3</div><div class="hstl">MTCO&#8322;e <span class="a">إجمالي</span><span class="e" style="display:none">Total</span></div></div>
+      <div class="hst"><div class="hstv">&#8722;12.4%</div><div class="hstl"><span class="a">معدل التخفيض السنوي</span><span class="e" style="display:none">Annual Reduction</span></div></div>
+    </div>
+  </div>
+
+  <div class="kgrid">
+    <div class="kcard" style="--kc:var(--g1)"><div class="ktop"><div class="klbl"><span class="a">إجمالي الانبعاثات الكربونية</span><span class="e" style="display:none">Total Carbon Emissions</span></div><div class="ktr tdn">&#9660; 12.4%</div></div><div class="kval">487.3<span class="kunit">MTCO&#8322;e</span></div><div class="kdesc"><span class="a">جميع الشركات التابعة &bull; 2026</span><span class="e" style="display:none">All subsidiaries &bull; 2026</span></div><div class="kbar"><div class="kfill" style="width:63%"></div></div></div>
+    <div class="kcard" style="--kc:#2E7AB5"><div class="ktop"><div class="klbl"><span class="a">معدل تخفيض الانبعاثات</span><span class="e" style="display:none">Emission Reduction Rate</span></div><div class="ktr tdn">&#9660; +2.1%</div></div><div class="kval">12.4<span class="kunit">%</span></div><div class="kdesc"><span class="a">مقارنة بخط الأساس 2020</span><span class="e" style="display:none">vs. 2020 baseline</span></div><div class="kbar"><div class="kfill" style="width:41%;background:#2E7AB5"></div></div></div>
+    <div class="kcard" style="--kc:var(--navy)"><div class="ktop"><div class="klbl"><span class="a">مؤشر الاستدامة الكربونية</span><span class="e" style="display:none">Carbon Sustainability Index</span></div><div class="ktr tdn">&#9660; +4pts</div></div><div class="kval">73<span class="kunit">/100</span></div><div class="kdesc"><span class="a">متوسط المحفظة</span><span class="e" style="display:none">Portfolio average</span></div><div class="kbar"><div class="kfill" style="width:73%;background:var(--navy)"></div></div></div>
+    <div class="kcard" style="--kc:var(--gold)"><div class="ktop"><div class="klbl"><span class="a">ميزانية الكربون السنوية</span><span class="e" style="display:none">Annual Carbon Budget</span></div><div class="ktr tup">&#9650; 12%</div></div><div class="kval">81<span class="kunit">%</span></div><div class="kdesc"><span class="a">من الميزانية السنوية مستخدم</span><span class="e" style="display:none">of annual budget consumed</span></div><div class="kbar"><div class="kfill" style="width:81%;background:var(--gold)"></div></div></div>
+    <div class="kcard" style="--kc:#6B4CA8"><div class="ktop"><div class="klbl"><span class="a">امتثال ESG</span><span class="e" style="display:none">ESG Compliance</span></div><div class="ktr tdn">&#9660; +1.8%</div></div><div class="kval">81.2<span class="kunit">%</span></div><div class="kdesc"><span class="a">معدل الامتثال العام</span><span class="e" style="display:none">Overall compliance</span></div><div class="kbar"><div class="kfill" style="width:81%;background:#6B4CA8"></div></div></div>
+    <div class="kcard" style="--kc:var(--g1)"><div class="ktop"><div class="klbl"><span class="a">التقدم نحو الحياد الكربوني 2060</span><span class="e" style="display:none">Net-Zero 2060 Progress</span></div><div class="ktr tdn">&#9660; +6.3%</div></div><div class="kval">34.7<span class="kunit">%</span></div><div class="kdesc"><span class="a">من خارطة طريق 2060</span><span class="e" style="display:none">of 2060 roadmap</span></div><div class="kbar"><div class="kfill" style="width:35%"></div></div></div>
+    <div class="kcard" style="--kc:var(--red)"><div class="ktop"><div class="klbl"><span class="a">شركات عالية المخاطر</span><span class="e" style="display:none">High-Risk Companies</span></div><div class="ktr tup">&#9650; +2</div></div><div class="kval">8<span class="kunit"><span class="a"> شركة</span><span class="e" style="display:none"> cos.</span></span></div><div class="kdesc"><span class="a">تحتاج تدخلاً استراتيجياً</span><span class="e" style="display:none">Require intervention</span></div><div class="kbar"><div class="kfill" style="width:17%;background:var(--red)"></div></div></div>
+    <div class="kcard" style="--kc:#B5882A"><div class="ktop"><div class="klbl"><span class="a">كثافة الانبعاثات الكربونية</span><span class="e" style="display:none">Carbon Intensity</span></div><div class="ktr tdn">&#9660; 8.3%</div></div><div class="kval">0.42<span class="kunit">tCO&#8322;/MSAR</span></div><div class="kdesc"><span class="a">مقابل 0.46 العام الماضي</span><span class="e" style="display:none">vs. 0.46 last year</span></div><div class="kbar"><div class="kfill" style="width:42%;background:#B5882A"></div></div></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:12px;margin-bottom:18px">
+    <div class="card">
+      <div class="chd">
+        <div><div class="ctit"><span class="a">مسار الانبعاثات الكربونية 2020–2030</span><span class="e" style="display:none">Carbon Emissions Trajectory 2020–2030</span></div><div class="csub"><span class="a">الفعلي (2020–2026) &bull; الهدف &bull; المتوقع دون تدخل</span><span class="e" style="display:none">Actual (2020–2026) &bull; Target &bull; Projected without action</span></div></div>
+        <div class="cbdgr"><span class="a">فجوة 2026: 18.4%</span><span class="e" style="display:none">2026 gap: 18.4%</span></div>
+      </div>
+      <div class="chw" style="height:230px"><canvas id="ch-ems"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="chd"><div><div class="ctit"><span class="a">توزيع الانبعاثات حسب القطاع (2026)</span><span class="e" style="display:none">Emissions by Sector (2026)</span></div></div></div>
+      <div class="chw" style="height:230px"><canvas id="ch-sec"></canvas></div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div class="card">
+      <div class="chd"><div class="ctit"><span class="a">أعلى الشركات انبعاثاً &mdash; MTCO&#8322;e</span><span class="e" style="display:none">Top Emitting Companies &mdash; MTCO&#8322;e</span></div></div>
+      <div class="chw" style="height:200px"><canvas id="ch-top"></canvas></div>
+    </div>
+    <div class="port-sum">
+      <div class="ps-hd">
+        <div class="ps-live">&#11044; LIVE</div>
+      </div>
+      <div class="ps-body">
+        <div class="ps-sec"><span class="a">الأداء الكربوني</span><span class="e" style="display:none">CARBON PERFORMANCE</span></div>
+        <div class="ps-row"><div class="ps-key"><span class="a">إجمالي الانبعاثات 2026</span><span class="e" style="display:none">Total Emissions 2026</span></div><div class="ps-val grn">487.3 MTCO&#8322;e</div></div>
+        <div class="ps-row"><div class="ps-key"><span class="a">مقارنة بالهدف السنوي</span><span class="e" style="display:none">vs. Annual Target</span></div><div class="ps-val red">+89.7 MT &#9650; 18.4%</div></div>
+        <div class="ps-row"><div class="ps-key"><span class="a">معدل التخفيض السنوي</span><span class="e" style="display:none">Annual Reduction Rate</span></div><div class="ps-val grn">&#9660; 12.4%</div></div>
+        <div class="ps-row"><div class="ps-key"><span class="a">كثافة الانبعاثات</span><span class="e" style="display:none">Carbon Intensity</span></div><div class="ps-val grn">0.42 tCO&#8322;/MSAR</div></div>
+        <div class="ps-sec"><span class="a">المخاطر والامتثال</span><span class="e" style="display:none">RISK & COMPLIANCE</span></div>
+        <div class="ps-row"><div class="ps-key"><span class="a">شركات على المسار الصحيح</span><span class="e" style="display:none">Companies On Track</span></div><div class="ps-val grn">5 / 12</div></div>
+        <div class="ps-row"><div class="ps-key"><span class="a">شركات في منطقة الخطر</span><span class="e" style="display:none">Companies At Risk</span></div><div class="ps-val red">8 / 12</div></div>
+        <div class="ps-row"><div class="ps-key"><span class="a">تنبيهات حرجة نشطة</span><span class="e" style="display:none">Active Critical Alerts</span></div><div class="ps-val red">3</div></div>
+        <div class="ps-sec"><span class="a">هدف 2050</span><span class="e" style="display:none">2050 TARGET</span></div>
+        <div class="ps-row"><div class="ps-key"><span class="a">الحياد الكربوني &mdash; التقدم</span><span class="e" style="display:none">Net-Zero &mdash; Progress</span></div><div class="ps-val amb">34.7%</div></div>
+        <div class="ps-row"><div class="ps-key"><span class="a">التأخر عن مسار 2030 NDC</span><span class="e" style="display:none">Delay from 2030 NDC path</span></div><div class="ps-val red">+2.3 <span class="a">سنة</span><span class="e" style="display:none">yrs</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SUBSIDIARIES ===== -->
+<div id="s-subs" class="screen">
+  <div class="phd">
+    <div><div class="ptit"><span class="a">الشركات التابعة لصندوق الاستثمارات العامة</span><span class="e" style="display:none">PIF Subsidiaries</span></div><div class="psub"><span class="a">أداء البصمة الكربونية &bull; بيانات تقديرية &bull; النسخة التجريبية</span><span class="e" style="display:none">Carbon footprint performance &bull; Indicative data &bull; Prototype</span></div></div>
+    <div class="pacts"><button class="btn-s"><span class="a">تصدير Excel</span><span class="e" style="display:none">Export Excel</span></button><button class="btn-p">+ <span class="a">إضافة شركة</span><span class="e" style="display:none">Add Company</span></button></div>
+  </div>
+  <div class="sbar">
+    <div class="si"><div class="sdot" style="background:var(--g1)"></div><div><div class="sl"><span class="a">على المسار</span><span class="e" style="display:none">On Track</span></div><div class="sv" style="color:var(--g1)">5</div></div></div>
+    <div class="si"><div class="sdot" style="background:var(--amb)"></div><div><div class="sl"><span class="a">انتباه</span><span class="e" style="display:none">At Risk</span></div><div class="sv" style="color:var(--amb)">4</div></div></div>
+    <div class="si"><div class="sdot" style="background:var(--red)"></div><div><div class="sl"><span class="a">حرج</span><span class="e" style="display:none">Critical</span></div><div class="sv" style="color:var(--red)">3</div></div></div>
+    <div class="si"><div><div class="sl"><span class="a">إجمالي الانبعاثات</span><span class="e" style="display:none">Total Emissions</span></div><div class="sv" style="color:var(--g1)">487.3 MT</div></div></div>
+    <div class="si"><div><div class="sl"><span class="a">متوسط ESG</span><span class="e" style="display:none">Avg. ESG</span></div><div class="sv">67.4 / 100</div></div></div>
+  </div>
+  <div class="sbox"><span class="slbl"><span class="a">بحث:</span><span class="e" style="display:none">Search:</span></span><input id="srch" type="text" placeholder="اسم الشركة أو القطاع... / Company or sector..." oninput="renderTbl()"></div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <table class="tbl"><thead><tr>
+      <th><span class="a">الشركة</span><span class="e" style="display:none">Company</span></th>
+      <th>MTCO&#8322;e</th>
+      <th><span class="a">الحالة البيئية</span><span class="e" style="display:none">Status</span></th>
+      <th>ESG</th>
+      <th><span class="a">الاتجاه</span><span class="e" style="display:none">Trend</span></th>
+      <th><span class="a">مستوى المخاطر</span><span class="e" style="display:none">Risk</span></th>
+      <th><span class="a">التقدم نحو الهدف</span><span class="e" style="display:none">Progress</span></th>
+      <th></th>
+    </tr></thead><tbody id="co-tbl"></tbody></table>
+  </div>
+</div>
+
+<!-- ===== ARAMCO DETAIL ===== -->
+<div id="s-co-aramco" class="screen">
+  <div class="bbtn" onclick="go('subs',null)">&#8594; <span class="a">العودة</span><span class="e" style="display:none">Back</span></div>
+  
+<div class="card mb18">
+<div class="chd">
+<div>
+<div class="ctit">التحليل التشغيلي المتقدم للبصمة الكربونية</div>
+<div class="csub">تحليل تفصيلي لمصادر الانبعاثات حسب الإدارات والقطاعات التشغيلية</div>
+</div>
+<div class="cbdgr">AI GAP ANALYSIS</div>
+</div>
+
+<div class="g3">
+
+<div class="risk-item crit">
+<div class="risev rs-crit">42%</div>
+<div class="rit">مراكز البيانات والبنية السحابية</div>
+<div class="rid">
+أعلى مصدر للانبعاثات نتيجة التشغيل المستمر للخوادم واستهلاك الطاقة العالي.
+ارتفاع بنسبة 18% عن المعدل المستهدف.
+</div>
+</div>
+
+<div class="risk-item warn">
+<div class="risev rs-warn">28%</div>
+<div class="rit">الخدمات اللوجستية والنقل</div>
+<div class="rid">
+انبعاثات مرتفعة مرتبطة بأسطول النقل الداخلي والشحن بين الفروع والمواقع التشغيلية.
+</div>
+</div>
+
+<div class="risk-item good">
+<div class="risev rs-good">9%</div>
+<div class="rit">إدارة النفايات</div>
+<div class="rid">
+أقل القطاعات تأثيرًا بعد تحسين دورة إعادة التدوير وتقليل الهدر التشغيلي.
+</div>
+</div>
+
+</div>
+
+<div class="tprog">
+<div class="tptit">تفصيل الانبعاثات حسب الإدارات</div>
+
+<div class="tprow">
+<div class="tplbl">العمليات التشغيلية</div>
+<div class="tpbar"><div class="tpfill" style="width:82%;background:#B52B2B"></div></div>
+<div class="tpval">82%</div>
+</div>
+
+<div class="tprow">
+<div class="tplbl">تقنية المعلومات</div>
+<div class="tpbar"><div class="tpfill" style="width:71%;background:#9E6A00"></div></div>
+<div class="tpval">71%</div>
+</div>
+
+<div class="tprow">
+<div class="tplbl">سلسلة الإمداد</div>
+<div class="tpbar"><div class="tpfill" style="width:64%;background:#B52B2B"></div></div>
+<div class="tpval">64%</div>
+</div>
+
+<div class="tprow">
+<div class="tplbl">المكاتب والإدارة</div>
+<div class="tpbar"><div class="tpfill" style="width:22%;background:#1A6B3C"></div></div>
+<div class="tpval">22%</div>
+</div>
+
+</div>
+</div>
+
+<div class="cohdr">
+    <div class="colg" style="background:#1A6B3C">ARA</div>
+    <div class="coinfo" style="flex:1">
+      <div class="conm"><span class="a">أرامكو السعودية</span><span class="e" style="display:none">Saudi Aramco</span></div>
+      <div class="cometa"><span class="a">النفط والغاز &bull; استكشاف وإنتاج وتكرير ومعالجة &bull; مدرجة في تداول</span><span class="e" style="display:none">Oil & Gas &bull; Exploration, Production, Refining &bull; Tadawul Listed</span></div>
+      <div><span class="bdg b-on"><span class="a">على المسار الصحيح</span><span class="e" style="display:none">On Track</span></span></div>
+    </div>
+    <div class="costatrow">
+      <div class="cost"><div class="cosv" style="color:var(--g1)">184.2</div><div class="cosl">MTCO&#8322;e</div></div>
+      <div class="cost"><div class="cosv">72</div><div class="cosl">ESG Score</div></div>
+      <div class="cost"><div class="cosv" style="color:var(--g1)">87%</div><div class="cosl"><span class="a">تقدم الهدف</span><span class="e" style="display:none">Target</span></div></div>
+    </div>
+  </div>
+
+  <div class="g3 mb14">
+    <div class="kcard" style="--kc:var(--g1)"><div class="ktop"><div class="klbl"><span class="a">Scope 1 – مباشرة</span><span class="e" style="display:none">Scope 1 – Direct</span></div><div class="ktr tdn">&#9660; 3.1%</div></div><div class="kval">106.8<span class="kunit">MT</span></div><div class="kdesc">58% <span class="a">من الإجمالي &bull; التشغيل المباشر</span><span class="e" style="display:none">of total &bull; direct ops</span></div><div class="kbar"><div class="kfill" style="width:58%"></div></div></div>
+    <div class="kcard" style="--kc:#2E7AB5"><div class="ktop"><div class="klbl"><span class="a">Scope 2 – غير مباشرة</span><span class="e" style="display:none">Scope 2 – Indirect</span></div><div class="ktr tfl">&#8594; 0.3%</div></div><div class="kval">49.7<span class="kunit">MT</span></div><div class="kdesc">27% <span class="a">من الإجمالي &bull; الطاقة المشتراة</span><span class="e" style="display:none">of total &bull; purchased energy</span></div><div class="kbar"><div class="kfill" style="width:27%;background:#2E7AB5"></div></div></div>
+    <div class="kcard" style="--kc:#6B4CA8"><div class="ktop"><div class="klbl"><span class="a">Scope 3 – سلسلة القيمة</span><span class="e" style="display:none">Scope 3 – Value Chain</span></div><div class="ktr tup">&#9650; 1.2%</div></div><div class="kval">27.7<span class="kunit">MT</span></div><div class="kdesc">15% <span class="a">من الإجمالي &bull; النقل والتوزيع</span><span class="e" style="display:none">of total &bull; transport & distribution</span></div><div class="kbar"><div class="kfill" style="width:15%;background:#6B4CA8"></div></div></div>
+    <div class="kcard" style="--kc:var(--amb)"><div class="ktop"><div class="klbl"><span class="a">كثافة الكربون</span><span class="e" style="display:none">Carbon Intensity</span></div><div class="ktr tdn">&#9660; 4.2%</div></div><div class="kval">10.2<span class="kunit">kgCO&#8322;/BOE</span></div><div class="kdesc"><span class="a">الهدف: &lt;9.5 بحلول 2030</span><span class="e" style="display:none">Target: &lt;9.5 by 2030</span></div><div class="kbar"><div class="kfill" style="width:68%;background:var(--amb)"></div></div><div class="kbad kbad-a"><span class="a">أعلى من الهدف</span><span class="e" style="display:none">Above target</span></div></div>
+    <div class="kcard" style="--kc:var(--red)"><div class="ktop"><div class="klbl"><span class="a">كثافة الحرق</span><span class="e" style="display:none">Flaring Intensity</span></div><div class="ktr tup">&#9650; 0.1%</div></div><div class="kval">1.22<span class="kunit">%</span></div><div class="kdesc"><span class="a">الهدف: &lt;0.5% بحلول 2030</span><span class="e" style="display:none">Target: &lt;0.5% by 2030</span></div><div class="kbar"><div class="kfill" style="width:82%;background:var(--red)"></div></div><div class="kbad kbad-r"><span class="a">&#9650; فجوة كبيرة عن الهدف</span><span class="e" style="display:none">&#9650; Large gap from target</span></div></div>
+    <div class="kcard" style="--kc:var(--gold)"><div class="ktop"><div class="klbl"><span class="a">كثافة الميثان</span><span class="e" style="display:none">Methane Intensity</span></div><div class="ktr tdn">&#9660; 0.01%</div></div><div class="kval">0.09<span class="kunit">%</span></div><div class="kdesc"><span class="a">الهدف: &lt;0.10% (OGMP 2.0)</span><span class="e" style="display:none">Target: &lt;0.10% (OGMP 2.0)</span></div><div class="kbar"><div class="kfill" style="width:90%;background:var(--gold)"></div></div><div class="kbad kbad-a"><span class="a">قريب من الحد الأقصى</span><span class="e" style="display:none">Near ceiling limit</span></div></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-bottom:12px">
+    <div class="card">
+      <div class="chd"><div><div class="ctit"><span class="a">مسار الانبعاثات الكربونية (2020–2030)</span><span class="e" style="display:none">Carbon Emissions Trend (2020–2030)</span></div><div class="csub"><span class="a">الفعلي حتى 2026 مع الهدف والتوقع</span><span class="e" style="display:none">Actual to 2026, vs target & projection</span></div></div></div>
+      <div class="chw" style="height:210px"><canvas id="ch-ar-trend"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="chd"><div><div class="ctit"><span class="a">توزيع الانبعاثات داخل أرامكو بالقطاع</span><span class="e" style="display:none">Aramco Internal Emission by Sector</span></div></div></div>
+      <div class="chw" style="height:210px"><canvas id="ch-ar-sec"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card mb14">
+    <div class="chd"><div class="ctit"><span class="a">تحليل المخاطر الكربونية &mdash; أبرز التحديات</span><span class="e" style="display:none">Carbon Risk Analysis &mdash; Key Challenges</span></div></div>
+    <div class="risk-grid">
+      <div class="risk-item crit"><div class="risev rs-crit"><span class="a">خطر حرج</span><span class="e" style="display:none">Critical Risk</span></div><div class="rit"><span class="a">كثافة الحرق 1.22% (الهدف: 0.5%)</span><span class="e" style="display:none">Flaring intensity 1.22% (target: 0.5%)</span></div><div class="rid"><span class="a">معدل حرق الغاز المصاحب أعلى بـ 2.4 ضعف من الهدف 2030. تُشكّل عمليات الحرق 18% من Scope 1 ويُطلق منها CO, CH&#8324; وجسيمات دقيقة</span><span class="e" style="display:none">Associated gas flaring rate is 2.4× the 2030 target. Flaring accounts for 18% of Scope 1, releasing CO, CH₄, and particulates</span></div></div>
+      <div class="risk-item crit"><div class="risev rs-crit"><span class="a">خطر حرج</span><span class="e" style="display:none">Critical Risk</span></div><div class="rit"><span class="a">انبعاثات Upstream ترتفع 3.2% سنوياً</span><span class="e" style="display:none">Upstream emissions rising 3.2% annually</span></div><div class="rid"><span class="a">زيادة طاقة الإنتاج بدون تقنيات CCS كافية يؤدي لنمو الانبعاثات في قطاع E&P رغم تحسن الكفاءة التشغيلية</span><span class="e" style="display:none">Production capacity expansion without sufficient CCS drives E&P sector emission growth despite operational efficiency gains</span></div></div>
+      <div class="risk-item warn"><div class="risev rs-warn"><span class="a">تحذير</span><span class="e" style="display:none">Warning</span></div><div class="rit"><span class="a">كثافة الميثان 0.09% قريبة من الحد OGMP 2.0</span><span class="e" style="display:none">Methane intensity 0.09% near OGMP 2.0 limit</span></div><div class="rid"><span class="a">تمثل انبعاثات الميثان خطراً مضاعفاً بسبب قوة احترار عالية (GWP=28). المراقبة المستمرة للتسربات ضرورية تجنباً لتجاوز التزامات OGMP</span><span class="e" style="display:none">Methane emissions pose amplified risk due to high global warming potential (GWP=28). Continuous leak monitoring essential to avoid exceeding OGMP commitments</span></div></div>
+      <div class="risk-item good"><div class="risev rs-good"><span class="a">إيجابي</span><span class="e" style="display:none">Positive</span></div><div class="rit"><span class="a">كثافة كربونية تنافسية عالمياً</span><span class="e" style="display:none">Globally competitive carbon intensity</span></div><div class="rid"><span class="a">كثافة كربونية 10.2 kgCO₂/BOE أدنى من متوسط الصناعة العالمي (15-20 kg/BOE). رائدة في كفاءة الإنتاج النفطي عالمياً</span><span class="e" style="display:none">10.2 kgCO₂/BOE intensity is below global industry average (15-20 kg/BOE). Leader in global oil production efficiency</span></div></div>
+    </div>
+    <div class="tprog mt12">
+      <div class="tptit"><span class="a">التقدم نحو أهداف 2030</span><span class="e" style="display:none">2030 Target Progress</span></div>
+      <div class="tprow"><div class="tplbl"><span class="a">خفض كثافة GHG الشاملة</span><span class="e" style="display:none">Overall GHG intensity reduction</span></div><div class="tpbar"><div class="tpfill" style="width:58%;background:var(--g1)"></div></div><div class="tpval" style="color:var(--g1)">58%</div></div>
+      <div class="tprow"><div class="tplbl"><span class="a">خفض حدة الحرق</span><span class="e" style="display:none">Flaring intensity reduction</span></div><div class="tpbar"><div class="tpfill" style="width:22%;background:var(--red)"></div></div><div class="tpval" style="color:var(--red)">22%</div></div>
+      <div class="tprow"><div class="tplbl"><span class="a">الحد من انبعاثات الميثان</span><span class="e" style="display:none">Methane emissions control</span></div><div class="tpbar"><div class="tpfill" style="width:71%;background:var(--amb)"></div></div><div class="tpval" style="color:var(--amb)">71%</div></div>
+      <div class="tprow"><div class="tplbl"><span class="a">مشاريع احتجاز الكربون CCS</span><span class="e" style="display:none">Carbon capture CCS projects</span></div><div class="tpbar"><div class="tpfill" style="width:35%;background:var(--red)"></div></div><div class="tpval" style="color:var(--red)">35%</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SEC DETAIL ===== -->
+<div id="s-co-sec" class="screen">
+  <div class="bbtn" onclick="go('subs',null)">&#8594; <span class="a">العودة</span><span class="e" style="display:none">Back</span></div>
+  
+<div class="card mb18">
+<div class="chd">
+<div>
+<div class="ctit">التحليل التشغيلي المتقدم للبصمة الكربونية</div>
+<div class="csub">تحليل تفصيلي لمصادر الانبعاثات حسب الإدارات والقطاعات التشغيلية</div>
+</div>
+<div class="cbdgr">AI GAP ANALYSIS</div>
+</div>
+
+<div class="g3">
+
+<div class="risk-item crit">
+<div class="risev rs-crit">42%</div>
+<div class="rit">مراكز البيانات والبنية السحابية</div>
+<div class="rid">
+أعلى مصدر للانبعاثات نتيجة التشغيل المستمر للخوادم واستهلاك الطاقة العالي.
+ارتفاع بنسبة 18% عن المعدل المستهدف.
+</div>
+</div>
+
+<div class="risk-item warn">
+<div class="risev rs-warn">28%</div>
+<div class="rit">الخدمات اللوجستية والنقل</div>
+<div class="rid">
+انبعاثات مرتفعة مرتبطة بأسطول النقل الداخلي والشحن بين الفروع والمواقع التشغيلية.
+</div>
+</div>
+
+<div class="risk-item good">
+<div class="risev rs-good">9%</div>
+<div class="rit">إدارة النفايات</div>
+<div class="rid">
+أقل القطاعات تأثيرًا بعد تحسين دورة إعادة التدوير وتقليل الهدر التشغيلي.
+</div>
+</div>
+
+</div>
+
+<div class="tprog">
+<div class="tptit">تفصيل الانبعاثات حسب الإدارات</div>
+
+<div class="tprow">
+<div class="tplbl">العمليات التشغيلية</div>
+<div class="tpbar"><div class="tpfill" style="width:82%;background:#B52B2B"></div></div>
+<div class="tpval">82%</div>
+</div>
+
+<div class="tprow">
+<div class="tplbl">تقنية المعلومات</div>
+<div class="tpbar"><div class="tpfill" style="width:71%;background:#9E6A00"></div></div>
+<div class="tpval">71%</div>
+</div>
+
+<div class="tprow">
+<div class="tplbl">سلسلة الإمداد</div>
+<div class="tpbar"><div class="tpfill" style="width:64%;background:#B52B2B"></div></div>
+<div class="tpval">64%</div>
+</div>
+
+<div class="tprow">
+<div class="tplbl">المكاتب والإدارة</div>
+<div class="tpbar"><div class="tpfill" style="width:22%;background:#1A6B3C"></div></div>
+<div class="tpval">22%</div>
+</div>
+
+</div>
+</div>
+
+<div class="cohdr">
+    <div class="colg" style="background:#9E6A00">SEC</div>
+    <div class="coinfo" style="flex:1">
+      <div class="conm"><span class="a">شركة الكهرباء السعودية</span><span class="e" style="display:none">Saudi Electricity Company (SEC)</span></div>
+      <div class="cometa"><span class="a">الطاقة الكهربائية &bull; توليد ونقل وتوزيع الكهرباء &bull; مدرجة في تداول</span><span class="e" style="display:none">Electric Power &bull; Generation, Transmission & Distribution &bull; Tadawul Listed</span></div>
+      <div><span class="bdg b-at"><span class="a">يحتاج انتباهاً</span><span class="e" style="display:none">At Risk</span></span></div>
+    </div>
+    <div class="costatrow">
+      <div class="cost"><div class="cosv" style="color:var(--amb)">112.4</div><div class="cosl">MTCO&#8322;e</div></div>
+      <div class="cost"><div class="cosv">61</div><div class="cosl">ESG Score</div></div>
+      <div class="cost"><div class="cosv" style="color:var(--amb)">48%</div><div class="cosl"><span class="a">تقدم الهدف</span><span class="e" style="display:none">Progress</span></div></div>
+    </div>
+  </div>
+
+  <div class="g3 mb14">
+    <div class="kcard" style="--kc:var(--red)"><div class="ktop"><div class="klbl"><span class="a">Scope 1 – توليد الكهرباء</span><span class="e" style="display:none">Scope 1 – Power Generation</span></div><div class="ktr tup">&#9650; 2.8%</div></div><div class="kval">108.1<span class="kunit">MT</span></div><div class="kdesc">96% <span class="a">من الإجمالي &bull; حرق الوقود الأحفوري</span><span class="e" style="display:none">of total &bull; fossil fuel combustion</span></div><div class="kbar"><div class="kfill" style="width:96%;background:var(--red)"></div></div><div class="kbad kbad-r"><span class="a">&#9650; يرتفع سنوياً</span><span class="e" style="display:none">&#9650; Rising annually</span></div></div>
+    <div class="kcard" style="--kc:#2E7AB5"><div class="ktop"><div class="klbl"><span class="a">Scope 2 – العمليات</span><span class="e" style="display:none">Scope 2 – Operations</span></div><div class="ktr tfl">&#8594; 0.1%</div></div><div class="kval">4.3<span class="kunit">MT</span></div><div class="kdesc">4% <span class="a">من الإجمالي &bull; المرافق والمكاتب</span><span class="e" style="display:none">of total &bull; utilities & offices</span></div><div class="kbar"><div class="kfill" style="width:4%;background:#2E7AB5"></div></div></div>
+    <div class="kcard" style="--kc:var(--red)"><div class="ktop"><div class="klbl"><span class="a">كثافة الكربون للشبكة</span><span class="e" style="display:none">Grid Carbon Intensity</span></div><div class="ktr tdn">&#9660; 2.1%</div></div><div class="kval">0.52<span class="kunit">kgCO&#8322;/kWh</span></div><div class="kdesc"><span class="a">الهدف: 0.38 بحلول 2030</span><span class="e" style="display:none">Target: 0.38 by 2030</span></div><div class="kbar"><div class="kfill" style="width:73%;background:var(--red)"></div></div><div class="kbad kbad-r"><span class="a">فجوة 36.8% عن الهدف</span><span class="e" style="display:none">36.8% gap from target</span></div></div>
+    <div class="kcard" style="--kc:var(--red)"><div class="ktop"><div class="klbl"><span class="a">نسبة الوقود الأحفوري</span><span class="e" style="display:none">Fossil Fuel Mix Share</span></div><div class="ktr tup">&#9650; 1.3%</div></div><div class="kval">87<span class="kunit">%</span></div><div class="kdesc"><span class="a">الهدف: &lt;70% بحلول 2030</span><span class="e" style="display:none">Target: &lt;70% by 2030</span></div><div class="kbar"><div class="kfill" style="width:87%;background:var(--red)"></div></div><div class="kbad kbad-r"><span class="a">&#9650; خطر عدم تحقق الهدف</span><span class="e" style="display:none">&#9650; Target at risk</span></div></div>
+    <div class="kcard" style="--kc:var(--amb)"><div class="ktop"><div class="klbl"><span class="a">معدل فقدان الشبكة</span><span class="e" style="display:none">Grid Loss Rate</span></div><div class="ktr tup">&#9650; 0.3%</div></div><div class="kval">6.4<span class="kunit">%</span></div><div class="kdesc"><span class="a">الهدف: &lt;5% بحلول 2028</span><span class="e" style="display:none">Target: &lt;5% by 2028</span></div><div class="kbar"><div class="kfill" style="width:64%;background:var(--amb)"></div></div><div class="kbad kbad-a"><span class="a">أعلى من المستهدف</span><span class="e" style="display:none">Above target</span></div></div>
+    <div class="kcard" style="--kc:var(--g1)"><div class="ktop"><div class="klbl"><span class="a">الطاقة المولدة إجمالاً</span><span class="e" style="display:none">Total Power Generated</span></div><div class="ktr tup">&#9650; 4.1%</div></div><div class="kval">421<span class="kunit">TWh</span></div><div class="kdesc"><span class="a">2025/2026 &bull; أكبر منتج في المنطقة</span><span class="e" style="display:none">2025/2026 &bull; Largest regional producer</span></div><div class="kbar"><div class="kfill" style="width:78%"></div></div></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-bottom:12px">
+    <div class="card">
+      <div class="chd"><div><div class="ctit"><span class="a">مسار الانبعاثات (2020–2030)</span><span class="e" style="display:none">Emissions Trend (2020–2030)</span></div></div></div>
+      <div class="chw" style="height:210px"><canvas id="ch-sec-trend"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="chd"><div><div class="ctit"><span class="a">توزيع الانبعاثات حسب نوع المحطة</span><span class="e" style="display:none">Emissions by Plant Type</span></div></div></div>
+      <div class="chw" style="height:210px"><canvas id="ch-sec-sec"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card mb14">
+    <div class="chd"><div class="ctit"><span class="a">تحليل المخاطر الكربونية &mdash; شركة الكهرباء السعودية</span><span class="e" style="display:none">Carbon Risk Analysis &mdash; Saudi Electricity Company</span></div></div>
+    <div class="risk-grid">
+      <div class="risk-item crit"><div class="risev rs-crit"><span class="a">خطر حرج</span><span class="e" style="display:none">Critical Risk</span></div><div class="rit"><span class="a">87% وقود أحفوري &mdash; الهدف &lt;70% غير قابل للتحقق دون تدخل</span><span class="e" style="display:none">87% fossil fuel mix &mdash; &lt;70% target unreachable without intervention</span></div><div class="rid"><span class="a">الاعتماد الشبه الكامل على الغاز الطبيعي والنفط لتوليد الكهرباء يجعل تحقيق هدف 2030 مستحيلاً في غياب التنويع الطارئ في مصادر الطاقة</span><span class="e" style="display:none">Near-total dependence on natural gas and oil for power generation makes the 2030 target impossible without emergency energy source diversification</span></div></div>
+      <div class="risk-item crit"><div class="risev rs-crit"><span class="a">خطر حرج</span><span class="e" style="display:none">Critical Risk</span></div><div class="rit"><span class="a">كثافة 0.52 kgCO₂/kWh &mdash; فجوة 36.8% عن هدف 2030</span><span class="e" style="display:none">Intensity 0.52 kgCO₂/kWh &mdash; 36.8% gap from 2030 target</span></div><div class="rid"><span class="a">بالاتجاه الحالي تصل الكثافة إلى 0.47 عام 2030 بدلاً من 0.38 المستهدف. يتطلب تسريع انتقال الطاقة بشكل جذري</span><span class="e" style="display:none">At current trajectory, intensity reaches 0.47 by 2030 instead of the targeted 0.38, requiring radical energy transition acceleration</span></div></div>
+      <div class="risk-item warn"><div class="risev rs-warn"><span class="a">تحذير</span><span class="e" style="display:none">Warning</span></div><div class="rit"><span class="a">فقدان الشبكة 6.4% يزيد الانبعاثات غير المباشرة</span><span class="e" style="display:none">Grid loss 6.4% increases indirect emissions</span></div><div class="rid"><span class="a">فقدان 6.4% من الطاقة في الشبكة يعادل إضافة ~27 MTCO₂e سنوياً للبيئة دون منفعة. تحديث الشبكة الذكية ضرورة ملحة</span><span class="e" style="display:none">6.4% grid loss equals adding ~27 MTCO₂e/year to the atmosphere without benefit. Smart grid modernization is urgent</span></div></div>
+      <div class="risk-item warn"><div class="risev rs-warn"><span class="a">تحذير</span><span class="e" style="display:none">Warning</span></div><div class="rit"><span class="a">النمو في الطلب +4.1% يفوق معدل التحول النظيف</span><span class="e" style="display:none">Demand growth +4.1% outpaces clean transition rate</span></div><div class="rid"><span class="a">ارتفاع الطلب على الكهرباء بوتيرة تفوق سرعة التحول نحو الطاقة النظيفة يُثبّط تحسن كثافة الانبعاثات المُحققة</span><span class="e" style="display:none">Electricity demand rising faster than clean energy transition pace, negating achieved emission intensity improvements</span></div></div>
+    </div>
+    <div class="tprog mt12">
+      <div class="tptit"><span class="a">التقدم نحو أهداف 2030</span><span class="e" style="display:none">2030 Target Progress</span></div>
+      <div class="tprow"><div class="tplbl"><span class="a">خفض كثافة كربون الشبكة</span><span class="e" style="display:none">Grid carbon intensity reduction</span></div><div class="tpbar"><div class="tpfill" style="width:31%;background:var(--red)"></div></div><div class="tpval" style="color:var(--red)">31%</div></div>
+      <div class="tprow"><div class="tplbl"><span class="a">تنويع مصادر الطاقة</span><span class="e" style="display:none">Energy mix diversification</span></div><div class="tpbar"><div class="tpfill" style="width:24%;background:var(--red)"></div></div><div class="tpval" style="color:var(--red)">24%</div></div>
+      <div class="tprow"><div class="tplbl"><span class="a">تحسين كفاءة الشبكة</span><span class="e" style="display:none">Grid efficiency improvement</span></div><div class="tpbar"><div class="tpfill" style="width:52%;background:var(--amb)"></div></div><div class="tpval" style="color:var(--amb)">52%</div></div>
+      <div class="tprow"><div class="tplbl"><span class="a">احتجاز كربون المحطات الحرارية</span><span class="e" style="display:none">Thermal plant carbon capture</span></div><div class="tpbar"><div class="tpfill" style="width:12%;background:var(--red)"></div></div><div class="tpval" style="color:var(--red)">12%</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SABIC DETAIL ===== -->
+<div id="s-co-sabic" class="screen">
+  <div class="bbtn" onclick="go('subs',null)">&#8594; <span class="a">العودة</span><span class="e" style="display:none">Back</span></div>
+  
+<div class="card mb18">
+<div class="chd">
+<div>
+<div class="ctit">التحليل التشغيلي المتقدم للبصمة الكربونية</div>
+<div class="csub">تحليل تفصيلي لمصادر الانبعاثات حسب الإدارات والقطاعات التشغيلية</div>
+</div>
+<div class="cbdgr">AI GAP ANALYSIS</div>
+</div>
+
+<div class="g3">
+
+<div class="risk-item crit">
+<div class="risev rs-crit">42%</div>
+<div class="rit">مراكز البيانات والبنية السحابية</div>
+<div class="rid">
+أعلى مصدر للانبعاثات نتيجة التشغيل المستمر للخوادم واستهلاك الطاقة العالي.
+ارتفاع بنسبة 18% عن المعدل المستهدف.
+</div>
+</div>
+
+<div class="risk-item warn">
+<div class="risev rs-warn">28%</div>
+<div class="rit">الخدمات اللوجستية والنقل</div>
+<div class="rid">
+انبعاثات مرتفعة مرتبطة بأسطول النقل الداخلي والشحن بين الفروع والمواقع التشغيلية.
+</div>
+</div>
+
+<div class="risk-item good">
+<div class="risev rs-good">9%</div>
+<div class="rit">إدارة النفايات</div>
+<div class="rid">
+أقل القطاعات تأثيرًا بعد تحسين دورة إعادة التدوير وتقليل الهدر التشغيلي.
+</div>
+</div>
+
+</div>
+
+<div class="tprog">
+<div class="tptit">تفصيل الانبعاثات حسب الإدارات</div>
+
+<div class="tprow">
+<div class="tplbl">العمليات التشغيلية</div>
+<div class="tpbar"><div class="tpfill" style="width:82%;background:#B52B2B"></div></div>
+<div class="tpval">82%</div>
+</div>
+
+<div class="tprow">
+<div class="tplbl">تقنية المعلومات</div>
+<div class="tpbar"><div class="tpfill" style="width:71%;background:#9E6A00"></div></div>
+<div class="tpval">71%</div>
+</div>
+
+<div class="tprow">
+<div class="tplbl">سلسلة الإمداد</div>
+<div class="tpbar"><div class="tpfill" style="width:64%;background:#B52B2B"></div></div>
+<div class="tpval">64%</div>
+</div>
+
+<div class="tprow">
+<div class="tplbl">المكاتب والإدارة</div>
+<div class="tpbar"><div class="tpfill" style="width:22%;background:#1A6B3C"></div></div>
+<div class="tpval">22%</div>
+</div>
+
+</div>
+</div>
+
+<div class="cohdr">
+    <div class="colg" style="background:#9E6A00">SAB</div>
+    <div class="coinfo" style="flex:1">
+      <div class="conm"><span class="a">الشركة السعودية للصناعات الأساسية &mdash; سابك</span><span class="e" style="display:none">Saudi Basic Industries Corporation &mdash; SABIC</span></div>
+      <div class="cometa"><span class="a">البتروكيماويات &bull; كيماويات ومواد بوليمرية وأسمدة &bull; مملوكة 70% لأرامكو السعودية</span><span class="e" style="display:none">Petrochemicals &bull; Chemicals, Polymers & Fertilizers &bull; 70% owned by Saudi Aramco</span></div>
+      <div><span class="bdg b-at"><span class="a">يحتاج انتباهاً</span><span class="e" style="display:none">At Risk</span></span></div>
+    </div>
+    <div class="costatrow">
+      <div class="cost"><div class="cosv" style="color:var(--amb)">67.3</div><div class="cosl">MTCO&#8322;e</div></div>
+      <div class="cost"><div class="cosv">58</div><div class="cosl">ESG Score</div></div>
+      <div class="cost"><div class="cosv" style="color:var(--amb)">62%</div><div class="cosl"><span class="a">تقدم الهدف</span><span class="e" style="display:none">Progress</span></div></div>
+    </div>
+  </div>
+
+  <div class="g3 mb14">
+    <div class="kcard" style="--kc:var(--g1)"><div class="ktop"><div class="klbl"><span class="a">Scope 1 – العمليات المباشرة</span><span class="e" style="display:none">Scope 1 – Direct Operations</span></div><div class="ktr tdn">&#9660; 2.4%</div></div><div class="kval">50.5<span class="kunit">MT</span></div><div class="kdesc">75% <span class="a">من الإجمالي &bull; عمليات الإنتاج</span><span class="e" style="display:none">of total &bull; production ops</span></div><div class="kbar"><div class="kfill" style="width:75%"></div></div></div>
+    <div class="kcard" style="--kc:#2E7AB5"><div class="ktop"><div class="klbl"><span class="a">Scope 2 – الطاقة المشتراة</span><span class="e" style="display:none">Scope 2 – Purchased Energy</span></div><div class="ktr tfl">&#8594; 0.4%</div></div><div class="kval">16.8<span class="kunit">MT</span></div><div class="kdesc">25% <span class="a">من الإجمالي &bull; كهرباء المصانع</span><span class="e" style="display:none">of total &bull; plant electricity</span></div><div class="kbar"><div class="kfill" style="width:25%;background:#2E7AB5"></div></div></div>
+    <div class="kcard" style="--kc:var(--red)"><div class="ktop"><div class="klbl"><span class="a">كثافة كربون الإنتاج</span><span class="e" style="display:none">Production Carbon Intensity</span></div><div class="ktr tup">&#9650; 1.1%</div></div><div class="kval">1.42<span class="kunit">tCO&#8322;/t</span></div><div class="kdesc"><span class="a">الهدف: 1.15 t/t بحلول 2030</span><span class="e" style="display:none">Target: 1.15 t/t by 2030</span></div><div class="kbar"><div class="kfill" style="width:81%;background:var(--red)"></div></div><div class="kbad kbad-r"><span class="a">23.5% أعلى من الهدف</span><span class="e" style="display:none">23.5% above target</span></div></div>
+    <div class="kcard" style="--kc:var(--amb)"><div class="ktop"><div class="klbl"><span class="a">انبعاثات العمليات الكيميائية</span><span class="e" style="display:none">Process Emissions</span></div><div class="ktr tup">&#9650; 3.5%</div></div><div class="kval">38.4<span class="kunit">MT</span></div><div class="kdesc">57% <span class="a">من Scope 1 &bull; تفاعلات كيميائية</span><span class="e" style="display:none">of Scope 1 &bull; chemical reactions</span></div><div class="kbar"><div class="kfill" style="width:57%;background:var(--amb)"></div></div><div class="kbad kbad-a"><span class="a">&#9650; في ارتفاع مستمر</span><span class="e" style="display:none">&#9650; Consistently rising</span></div></div>
+    <div class="kcard" style="--kc:var(--g1)"><div class="ktop"><div class="klbl"><span class="a">انبعاثات الطاقة</span><span class="e" style="display:none">Energy Combustion Emissions</span></div><div class="ktr tdn">&#9660; 1.8%</div></div><div class="kval">24.2<span class="kunit">MT</span></div><div class="kdesc">36% <span class="a">من Scope 1 &bull; احتراق وقود الأفران</span><span class="e" style="display:none">of Scope 1 &bull; furnace fuel</span></div><div class="kbar"><div class="kfill" style="width:36%"></div></div></div>
+    <div class="kcard" style="--kc:var(--gold)"><div class="ktop"><div class="klbl"><span class="a">احتجاز الكربون CCS</span><span class="e" style="display:none">Carbon Capture CCS</span></div><div class="ktr tdn">&#9660; جديد</div></div><div class="kval">1.8<span class="kunit">MT</span></div><div class="kdesc"><span class="a">الهدف: 9 MT بحلول 2030 &bull; متأخر</span><span class="e" style="display:none">Target: 9 MT by 2030 &bull; Behind schedule</span></div><div class="kbar"><div class="kfill" style="width:20%;background:var(--gold)"></div></div><div class="kbad kbad-r"><span class="a">20% من هدف CCS 2030 فقط</span><span class="e" style="display:none">Only 20% of 2030 CCS target</span></div></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-bottom:12px">
+    <div class="card">
+      <div class="chd"><div><div class="ctit"><span class="a">مسار الانبعاثات (2020–2030)</span><span class="e" style="display:none">Emissions Trend (2020–2030)</span></div></div></div>
+      <div class="chw" style="height:210px"><canvas id="ch-sab-trend"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="chd"><div><div class="ctit"><span class="a">توزيع الانبعاثات حسب خط الإنتاج</span><span class="e" style="display:none">Emissions by Production Line</span></div></div></div>
+      <div class="chw" style="height:210px"><canvas id="ch-sab-sec"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card mb14">
+    <div class="chd"><div class="ctit"><span class="a">تحليل المخاطر الكربونية &mdash; سابك</span><span class="e" style="display:none">Carbon Risk Analysis &mdash; SABIC</span></div></div>
+    <div class="risk-grid">
+      <div class="risk-item crit"><div class="risev rs-crit"><span class="a">خطر حرج</span><span class="e" style="display:none">Critical Risk</span></div><div class="rit"><span class="a">مشاريع CCS متأخرة: 1.8 MT فقط من هدف 9 MT</span><span class="e" style="display:none">CCS projects delayed: only 1.8 MT of 9 MT target</span></div><div class="rid"><span class="a">خطة احتجاز الكربون CCS متأخرة بشكل حرج. بدون تسريع النشر، ستبقى الانبعاثات الصافية مرتفعة بعيداً عن أهداف 2030 المحددة</span><span class="e" style="display:none">CCS deployment critically behind schedule. Without accelerated rollout, net emissions will remain far above 2030 commitments</span></div></div>
+      <div class="risk-item crit"><div class="risev rs-crit"><span class="a">خطر حرج</span><span class="e" style="display:none">Critical Risk</span></div><div class="rit"><span class="a">كثافة الإنتاج 1.42 t/t (الهدف: 1.15) &mdash; فجوة 23.5%</span><span class="e" style="display:none">Production intensity 1.42 t/t (target: 1.15) &mdash; 23.5% gap</span></div><div class="rid"><span class="a">ارتفاع كثافة انبعاثات الإنتاج مع الحفاظ على الأسعار التنافسية يشكّل ضغطاً تجارياً وبيئياً متزامناً يصعب التوفيق بينهما</span><span class="e" style="display:none">High production emission intensity while maintaining competitive pricing creates simultaneous commercial and environmental pressures difficult to reconcile</span></div></div>
+      <div class="risk-item warn"><div class="risev rs-warn"><span class="a">تحذير</span><span class="e" style="display:none">Warning</span></div><div class="rit"><span class="a">انبعاثات العمليات الكيميائية ترتفع 3.5% سنوياً</span><span class="e" style="display:none">Process emissions rising 3.5% annually</span></div><div class="rid"><span class="a">توسع طاقة الإنتاج في الكيماويات الأساسية والبوليمرات يرفع انبعاثات التفاعلات الكيميائية بشكل مستمر، وهي انبعاثات يصعب تخفيضها تقنياً</span><span class="e" style="display:none">Production capacity expansion in basic chemicals and polymers continuously raises chemical reaction emissions, which are technically difficult to reduce</span></div></div>
+      <div class="risk-item good"><div class="risev rs-good"><span class="a">إيجابي</span><span class="e" style="display:none">Positive</span></div><div class="rit"><span class="a">انبعاثات Scope 1 تنخفض 2.4% بفضل كفاءة الطاقة</span><span class="e" style="display:none">Scope 1 emissions down 2.4% via energy efficiency</span></div><div class="rid"><span class="a">برامج كفاءة الطاقة في تشغيل الأفران والمحطات الحرارية تُعطي نتائج إيجابية تُخفف من نمو Scope 1 الإجمالي</span><span class="e" style="display:none">Energy efficiency programs in furnace and thermal plant operations show positive results, mitigating overall Scope 1 growth</span></div></div>
+    </div>
+    <div class="tprog mt12">
+      <div class="tptit"><span class="a">التقدم نحو أهداف 2030</span><span class="e" style="display:none">2030 Target Progress</span></div>
+      <div class="tprow"><div class="tplbl"><span class="a">خفض كثافة كربون الإنتاج</span><span class="e" style="display:none">Production carbon intensity reduction</span></div><div class="tpbar"><div class="tpfill" style="width:44%;background:var(--amb)"></div></div><div class="tpval" style="color:var(--amb)">44%</div></div>
+      <div class="tprow"><div class="tplbl"><span class="a">نشر تقنيات CCS</span><span class="e" style="display:none">CCS technology deployment</span></div><div class="tpbar"><div class="tpfill" style="width:20%;background:var(--red)"></div></div><div class="tpval" style="color:var(--red)">20%</div></div>
+      <div class="tprow"><div class="tplbl"><span class="a">تحسين كفاءة الطاقة</span><span class="e" style="display:none">Energy efficiency improvement</span></div><div class="tpbar"><div class="tpfill" style="width:67%;background:var(--g1)"></div></div><div class="tpval" style="color:var(--g1)">67%</div></div>
+      <div class="tprow"><div class="tplbl"><span class="a">الاقتصاد الدائري للكربون</span><span class="e" style="display:none">Circular carbon economy</span></div><div class="tpbar"><div class="tpfill" style="width:38%;background:var(--amb)"></div></div><div class="tpval" style="color:var(--amb)">38%</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== GAP ANALYSIS ===== -->
+<div id="s-gap" class="screen">
+  <div class="phd">
+    <div><div class="ptit"><span class="a">تحليل الفجوات الكربونية الاستراتيجية</span><span class="e" style="display:none">Strategic Carbon Gap Analysis</span></div><div class="psub"><span class="a">تحديد الانحراف عن المسار المستهدف وتقدير المخاطر الكربونية المستقبلية</span><span class="e" style="display:none">Deviation from target trajectory and future carbon risk projections</span></div></div>
+    <div class="pacts"><button class="btn-s"><span class="a">تصدير التحليل</span><span class="e" style="display:none">Export Analysis</span></button></div>
+  </div>
+  <div style="background:var(--r2);border:1px solid var(--r3);border-radius:8px;padding:12px 17px;margin-bottom:15px;display:flex;align-items:flex-start;gap:12px;border-left:4px solid var(--red)">
+    <div style="font-size:13px;color:var(--red);font-weight:800;flex-shrink:0;padding-top:1px">!</div>
+    <div><div style="font-size:12.5px;font-weight:700;color:var(--red);margin-bottom:3px"><span class="a">تحذير استراتيجي &mdash; مطلوب تدخل فوري</span><span class="e" style="display:none">Strategic Warning &mdash; Immediate Intervention Required</span></div><div style="font-size:11.5px;color:var(--t2)"><span class="a">عمليات النقل تساهم بنسبة 68% من الانبعاثات الزائدة &bull; 8 شركات في منطقة الخطر &bull; الاتجاه الحالي يهدد التزامات NDC 2030</span><span class="e" style="display:none">Transportation operations contribute 68% of excess emissions &bull; 8 companies in danger zone &bull; Current trajectory threatens 2030 NDC commitments</span></div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:15px">
+    <div style="background:var(--w);border:1px solid var(--bd);border-radius:8px;padding:15px 17px"><div style="font-size:10px;color:var(--t3);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px"><span class="a">الفجوة عن الهدف السنوي</span><span class="e" style="display:none">Gap from Annual Target</span></div><div style="font-size:23px;font-weight:900;color:var(--red);margin-bottom:3px;letter-spacing:-.5px">18.4%</div><div style="font-size:11px;color:var(--t2)"><span class="a">أعلى من حد الميزانية الكربونية السنوية</span><span class="e" style="display:none">Above annual carbon budget ceiling</span></div></div>
+    <div style="background:var(--w);border:1px solid var(--bd);border-radius:8px;padding:15px 17px"><div style="font-size:10px;color:var(--t3);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px"><span class="a">فائض الانبعاثات</span><span class="e" style="display:none">Excess Emissions</span></div><div style="font-size:23px;font-weight:900;color:var(--amb);margin-bottom:3px;letter-spacing:-.5px">89.7 MT</div><div style="font-size:11px;color:var(--t2)"><span class="a">زيادة عن الهدف السنوي المحدد</span><span class="e" style="display:none">Above the set annual target</span></div></div>
+    <div style="background:var(--w);border:1px solid var(--bd);border-radius:8px;padding:15px 17px"><div style="font-size:10px;color:var(--t3);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px"><span class="a">التأخر عن مسار 2060</span><span class="e" style="display:none">Delay from 2060 Pathway</span></div><div style="font-size:23px;font-weight:900;color:var(--blu);margin-bottom:3px;letter-spacing:-.5px">+2.3 <span style="font-size:13px;font-weight:500"><span class="a">سنة</span><span class="e" style="display:none">yrs</span></span></div><div style="font-size:11px;color:var(--t2)"><span class="a">دون إجراءات تصحيحية</span><span class="e" style="display:none">Without corrective measures</span></div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-bottom:15px">
+    <div class="card"><div class="chd"><div class="ctit"><span class="a">المسار الفعلي مقابل الهدف المناخي</span><span class="e" style="display:none">Actual Trajectory vs. Climate Target</span></div></div><div class="chw" style="height:230px"><canvas id="ch-gapln"></canvas></div></div>
+    <div class="card"><div class="chd"><div class="ctit"><span class="a">القطاعات الأكثر مساهمة في الفجوة</span><span class="e" style="display:none">Top Gap Contributing Sectors</span></div></div>
+      <div style="margin-top:8px">
+        <div class="gf"><div class="gfn"><span class="a">قطاع النقل والطيران</span><span class="e" style="display:none">Transport & Aviation</span></div><div class="gfb"><div class="gff" style="width:68%"></div></div><div class="gfp">68%</div></div>
+        <div class="gf"><div class="gfn"><span class="a">توليد الكهرباء</span><span class="e" style="display:none">Power Generation</span></div><div class="gfb"><div class="gff" style="width:54%"></div></div><div class="gfp">54%</div></div>
+        <div class="gf"><div class="gfn"><span class="a">العمليات الصناعية</span><span class="e" style="display:none">Industrial Operations</span></div><div class="gfb"><div class="gff" style="width:41%"></div></div><div class="gfp">41%</div></div>
+        <div class="gf"><div class="gfn"><span class="a">المباني والمرافق</span><span class="e" style="display:none">Buildings & Utilities</span></div><div class="gfb"><div class="gff" style="width:23%"></div></div><div class="gfp">23%</div></div>
+        <div class="gf"><div class="gfn"><span class="a">سلسلة الإمداد</span><span class="e" style="display:none">Supply Chain</span></div><div class="gfb"><div class="gff" style="width:17%"></div></div><div class="gfp">17%</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card"><div class="chd"><div class="ctit"><span class="a">الفجوة الفصلية لأعلى الشركات خطورة</span><span class="e" style="display:none">Quarterly Gap – Highest-Risk Companies</span></div></div><div class="chw" style="height:190px"><canvas id="ch-gapbr"></canvas></div></div>
+</div>
+
+<!-- ===== GOALS ===== -->
+<div id="s-goals" class="screen">
+  <div class="phd"><div><div class="ptit"><span class="a">إدارة أهداف الاستدامة الكربونية</span><span class="e" style="display:none">Carbon Goals Management</span></div><div class="psub"><span class="a">متابعة الأهداف الكربونية وتتبع مسارات تحقيقها</span><span class="e" style="display:none">Tracking carbon goals and achievement pathways</span></div></div><div class="pacts"><button class="btn-p">+ <span class="a">تحديد هدف</span><span class="e" style="display:none">New Goal</span></button></div></div>
+  <div class="gg">
+    <div class="gc"><div class="gc-hd"><div><div class="gt"><span class="a">خفض الانبعاثات الكربونية 30% بحلول 2030</span><span class="e" style="display:none">Reduce Carbon Emissions 30% by 2030</span></div><div class="gm">2030 &bull; <span class="a">قسم الاستدامة</span><span class="e" style="display:none">Sustainability Dept.</span></div></div><div class="gp" style="color:var(--g1)">41%</div></div><div class="gb"><div class="gbf" style="width:41%;background:var(--g1)"></div></div><div style="font-size:11px;color:var(--t2)"><span class="a">محقق عبر 47 شركة تابعة</span><span class="e" style="display:none">Achieved across 47 subsidiaries</span></div><div class="mss"><div class="ms ms1"><span class="a">الخطة</span><span class="e" style="display:none">Plan</span></div><div class="ms ms1"><span class="a">البيانات</span><span class="e" style="display:none">Data</span></div><div class="ms ms1">Q1 2024</div><div class="ms ms0">Q4 2025</div><div class="ms ms0">2030</div></div></div>
+    <div class="gc"><div class="gc-hd"><div><div class="gt"><span class="a">تحقيق الحياد الكربوني بحلول 2060</span><span class="e" style="display:none">Achieve Carbon Neutrality by 2060</span></div><div class="gm">2060 &bull; <span class="a">مستوى المحفظة</span><span class="e" style="display:none">Portfolio level</span></div></div><div class="gp" style="color:var(--gold)">34.7%</div></div><div class="gb"><div class="gbf" style="width:35%;background:var(--gold)"></div></div><div style="font-size:11px;color:var(--t2)"><span class="a">من خارطة طريق الحياد الكربوني 2060</span><span class="e" style="display:none">of the Net-Zero 2060 roadmap</span></div><div class="mss"><div class="ms ms1"><span class="a">الإطار</span><span class="e" style="display:none">Framework</span></div><div class="ms ms1">NDC 2030</div><div class="ms ms0">2040</div><div class="ms ms0">2060</div></div></div>
+    <div class="gc" style="border-color:var(--r3)"><div class="gc-hd"><div><div class="gt"><span class="a">الامتثال الكامل لمعايير إفصاح الكربون</span><span class="e" style="display:none">Full Carbon Disclosure Compliance</span></div><div class="gm" style="color:var(--red)">2025 &mdash; <span class="a">متأخر 4 أشهر</span><span class="e" style="display:none">4 months behind</span></div></div><div class="gp" style="color:var(--red)">63%</div></div><div class="gb"><div class="gbf" style="width:63%;background:var(--red)"></div></div><div style="font-size:11px;color:var(--red);font-weight:600"><span class="a">تحذير: متأخر عن الجدول</span><span class="e" style="display:none">Warning: Behind schedule</span></div><div class="mss"><div class="ms ms1"><span class="a">التقييم</span><span class="e" style="display:none">Assessment</span></div><div class="ms ms1"><span class="a">التدريب</span><span class="e" style="display:none">Training</span></div><div class="ms ms0"><span class="a">المراجعة</span><span class="e" style="display:none">Audit</span></div><div class="ms ms0"><span class="a">الاعتماد</span><span class="e" style="display:none">Accreditation</span></div></div></div>
+    <div class="gc"><div class="gc-hd"><div><div class="gt"><span class="a">تخفيض كثافة الانبعاثات 25% بحلول 2028</span><span class="e" style="display:none">Reduce Carbon Intensity 25% by 2028</span></div><div class="gm">2028</div></div><div class="gp" style="color:var(--blu)">62%</div></div><div class="gb"><div class="gbf" style="width:62%;background:var(--blu)"></div></div><div style="font-size:11px;color:var(--t2)">15.5% <span class="a">من هدف 25% محقق</span><span class="e" style="display:none">of 25% target achieved</span></div><div class="mss"><div class="ms ms1"><span class="a">التدقيق</span><span class="e" style="display:none">Audit</span></div><div class="ms ms1">2024</div><div class="ms ms1">2026</div><div class="ms ms0">2028</div></div></div>
+  </div>
+  <button class="ng">+ <span class="a">تحديد هدف كربوني جديد</span><span class="e" style="display:none">Define New Carbon Goal</span></button>
+</div>
+
+<!-- ===== ESG ===== -->
+<div id="s-esg" class="screen">
+  <div class="phd"><div><div class="ptit"><span class="a">مركز إنشاء تقارير ESG</span><span class="e" style="display:none">ESG Report Generation Centre</span></div><div class="psub"><span class="a">إنشاء وإدارة تقارير الإفصاح الكربوني وفق المعايير الدولية</span><span class="e" style="display:none">Generate and manage carbon disclosure reports per international standards</span></div></div><div class="pacts"><button class="btn-p"><span class="a">&#9654; إنشاء تقرير</span><span class="e" style="display:none">&#9654; Generate Report</span></button></div></div>
+  <div class="card mb14"><div class="stit"><span class="a">قوالب التقارير القياسية المعتمدة</span><span class="e" style="display:none">Approved Standard Report Templates</span></div>
+    <div class="tpl-g">
+      <div class="tpl"><div class="ti2">GRI</div><div><div class="tn">GRI Standards</div><div class="td"><span class="a">المعايير العالمية للاستدامة</span><span class="e" style="display:none">Global Reporting Initiative</span></div></div></div>
+      <div class="tpl"><div class="ti2">TCFD</div><div><div class="tn">TCFD Framework</div><div class="td"><span class="a">الإفصاح المالي المناخي</span><span class="e" style="display:none">Climate Financial Disclosure</span></div></div></div>
+      <div class="tpl"><div class="ti2">SASB</div><div><div class="tn">SASB Standards</div><div class="td"><span class="a">محاسبة الاستدامة</span><span class="e" style="display:none">Sustainability Accounting</span></div></div></div>
+      <div class="tpl"><div class="ti2">V30</div><div><div class="tn"><span class="a">رؤية 2030</span><span class="e" style="display:none">Vision 2030</span></div><div class="td"><span class="a">الاستدامة الوطنية</span><span class="e" style="display:none">National Sustainability</span></div></div></div>
+      <div class="tpl"><div class="ti2">SDG</div><div><div class="tn">UN SDGs</div><div class="td"><span class="a">أهداف التنمية المستدامة</span><span class="e" style="display:none">UN Dev Goals</span></div></div></div>
+      <div class="tpl" style="border-style:dashed"><div class="ti2" style="background:var(--g3);color:var(--g1);border-color:var(--g4)">+</div><div><div class="tn"><span class="a">قالب مخصص</span><span class="e" style="display:none">Custom Template</span></div><div class="td"><span class="a">أنشئ قالبك</span><span class="e" style="display:none">Build your own</span></div></div></div>
+    </div>
+  </div>
+  <div class="stit"><span class="a">سجل التقارير</span><span class="e" style="display:none">Reports History</span></div>
+  <div class="rl-l">
+    <div class="ri"><div class="ric" style="background:var(--g1)">ESG</div><div class="rinfo"><div class="rn"><span class="a">التقرير السنوي للاستدامة 2024 – صندوق الاستثمارات العامة</span><span class="e" style="display:none">Annual Sustainability Report 2024 – PIF</span></div><div class="rm2">15 يناير 2025 &bull; GRI &bull; PDF &bull; 48p</div></div><div class="ract"><span class="rbdg rb1"><span class="a">تلقائي</span><span class="e" style="display:none">Auto</span></span><span class="rbdg rb2"><span class="a">مقدَّم</span><span class="e" style="display:none">Submitted</span></span></div><div class="dl">&#8595; PDF</div></div>
+    <div class="ri"><div class="ric" style="background:var(--navy)">MNA</div><div class="rinfo"><div class="rn"><span class="a">تقرير المناخ والحياد الكربوني Q4-2024</span><span class="e" style="display:none">Climate & Net-Zero Report Q4-2024</span></div><div class="rm2">30 ديسمبر 2024 &bull; TCFD &bull; PDF &bull; 32p</div></div><div class="ract"><span class="rbdg rb1"><span class="a">تلقائي</span><span class="e" style="display:none">Auto</span></span></div><div class="dl">&#8595; PDF</div></div>
+    <div class="ri"><div class="ric" style="background:var(--amb)">RKH</div><div class="rinfo"><div class="rn"><span class="a">تقرير تحليل المخاطر الكربونية – أرامكو 2024</span><span class="e" style="display:none">Carbon Risk Analysis – Aramco 2024</span></div><div class="rm2">22 نوفمبر 2024 &bull; Custom &bull; PDF &bull; 22p</div></div><div class="ract"><span class="rbdg rb3"><span class="a">مسودة</span><span class="e" style="display:none">Draft</span></span></div><div class="dl">&#8595; PDF</div></div>
+  </div>
+</div>
+
+<!-- ===== DATA CENTER ===== -->
+<div id="s-data" class="screen">
+  <div class="phd"><div><div class="ptit"><span class="a">مركز البيانات البيئية الموحد</span><span class="e" style="display:none">Unified Environmental Data Centre</span></div><div class="psub"><span class="a">البنية الرقمية السيادية لتجميع بيانات الكربون وتحققها</span><span class="e" style="display:none">Sovereign digital infrastructure for carbon data aggregation</span></div></div><div class="pacts"><button class="btn-s"><span class="a">مزامنة الكل</span><span class="e" style="display:none">Sync All</span></button><button class="btn-p">+ <span class="a">مصدر بيانات</span><span class="e" style="display:none">Add Source</span></button></div></div>
+  <div class="dc-s">
+    <div class="ds"><div class="dv">247</div><div class="dl2"><span class="a">مصادر متصلة</span><span class="e" style="display:none">Connected Sources</span></div></div>
+    <div class="ds"><div class="dv" style="color:var(--g1)">99.2%</div><div class="dl2"><span class="a">وقت التشغيل</span><span class="e" style="display:none">Uptime</span></div></div>
+    <div class="ds"><div class="dv" style="color:var(--gold)">4.8M</div><div class="dl2"><span class="a">سجل يومي</span><span class="e" style="display:none">Daily Records</span></div></div>
+    <div class="ds"><div class="dv" style="color:var(--amb)">3</div><div class="dl2"><span class="a">تحذيرات</span><span class="e" style="display:none">Warnings</span></div></div>
+  </div>
+  <div class="stit"><span class="a">مصادر البيانات وحالة الاتصال</span><span class="e" style="display:none">Data Sources & Connection Status</span></div>
+  <div class="src-l">
+    <div class="sri"><div class="sico" style="background:var(--g1)">IoT</div><div><div class="sin"><span class="a">شبكة أجهزة الاستشعار الذكية</span><span class="e" style="display:none">Smart IoT Sensor Network</span></div><div class="sim">1,847 <span class="a">جهاز &bull; 47 موقع &bull; فوري</span><span class="e" style="display:none">devices &bull; 47 sites</span></div></div><div class="sst"><div class="slbl2" style="color:var(--g1)"><span class="cdot cok"></span><span class="a">متصل</span><span class="e" style="display:none">Connected</span></div><div class="stime"><span class="a">منذ 2 دقيقة</span><span class="e" style="display:none">2 min ago</span></div></div></div>
+    <div class="sri"><div class="sico" style="background:var(--navy)">KSA</div><div><div class="sin"><span class="a">أنظمة الطاقة والمرافق الوطنية</span><span class="e" style="display:none">National Utility Systems</span></div><div class="sim"><span class="a">الكهرباء السعودية &bull; SAP Integration</span><span class="e" style="display:none">Saudi Electricity &bull; SAP Integration</span></div></div><div class="sst"><div class="slbl2" style="color:var(--g1)"><span class="cdot cok"></span><span class="a">متصل</span><span class="e" style="display:none">Connected</span></div><div class="stime"><span class="a">منذ 15 دقيقة</span><span class="e" style="display:none">15 min ago</span></div></div></div>
+    <div class="sri"><div class="sico" style="background:var(--amb)">RPT</div><div><div class="sin"><span class="a">نظام رفع التقارير</span><span class="e" style="display:none">Report Upload System</span></div><div class="sim">12 <span class="a">تقرير/شهر &bull; 47 شركة</span><span class="e" style="display:none">reports/month &bull; 47 companies</span></div></div><div class="sst"><div class="slbl2" style="color:var(--amb)"><span class="cdot cwarn"></span><span class="a">تحذير</span><span class="e" style="display:none">Warning</span></div><div class="stime">3 <span class="a">مفقودة</span><span class="e" style="display:none">missing</span></div></div></div>
+    <div class="sri"><div class="sico" style="background:#6B4CA8">API</div><div><div class="sin"><span class="a">واجهات API الخارجية</span><span class="e" style="display:none">External APIs</span></div><div class="sim">EPA &bull; UNFCCC &bull; World Bank Climate API</div></div><div class="sst"><div class="slbl2" style="color:var(--g1)"><span class="cdot cok"></span><span class="a">متصل</span><span class="e" style="display:none">Connected</span></div><div class="stime"><span class="a">منذ ساعة</span><span class="e" style="display:none">1h ago</span></div></div></div>
+    <div class="sri" style="border-color:var(--r3)"><div class="sico" style="background:var(--red)">GOV</div><div><div class="sin"><span class="a">قواعد البيانات الحكومية البيئية</span><span class="e" style="display:none">Government Environmental Databases</span></div><div class="sim"><span class="a">وزارة البيئة والمياه والزراعة</span><span class="e" style="display:none">Ministry of Environment, Water & Agriculture</span></div></div><div class="sst"><div class="slbl2" style="color:var(--red)"><span class="cdot cerr"></span><span class="a">انقطاع</span><span class="e" style="display:none">Disconnected</span></div><div class="stime"><span class="a">منذ 3 ساعات</span><span class="e" style="display:none">3h ago</span></div></div></div>
+  </div>
+</div>
+
+<!-- ===== ALERTS ===== -->
+<div id="s-alerts" class="screen">
+  <div class="phd"><div><div class="ptit"><span class="a">نظام التنبيهات والمخاطر الكربونية</span><span class="e" style="display:none">Carbon Risk & Alert System</span></div><div class="psub"><span class="a">تنبيهات الانحراف عن الأهداف الكربونية ومؤشرات المخاطر</span><span class="e" style="display:none">Carbon target deviation alerts and risk indicators</span></div></div><div class="pacts"><button class="btn-s"><span class="a">تعليم الكل مقروءاً</span><span class="e" style="display:none">Mark All Read</span></button><button class="btn-p"><span class="a">إعداد قواعد التنبيهات</span><span class="e" style="display:none">Configure Rules</span></button></div></div>
+  <div class="af-r">
+    <button class="afb on"><span class="a">الكل</span><span class="e" style="display:none">All</span> <span class="afcnt">8</span></button>
+    <button class="afb"><span class="a">حرج</span><span class="e" style="display:none">Critical</span> <span class="afcnt">3</span></button>
+    <button class="afb"><span class="a">تحذير</span><span class="e" style="display:none">Warning</span> <span class="afcnt">3</span></button>
+    <button class="afb"><span class="a">معلومة</span><span class="e" style="display:none">Info</span> <span class="afcnt">2</span></button>
+  </div>
+  <div class="al-l">
+    <div class="al cr"><div class="asev" style="background:var(--r2);color:var(--red)">!</div><div><div class="atit"><span class="a">تجاوز الحد السنوي للانبعاثات – الخطوط الجوية العربية السعودية</span><span class="e" style="display:none">Annual Emissions Limit Exceeded – Saudia Airlines</span></div><div class="adesc"><span class="a">سجّلت الخطوط الجوية العربية السعودية تجاوزاً لحد الانبعاثات المسموح به بنسبة 34.2% – يُستلزم إجراء فوري للامتثال لـ NDC المملكة</span><span class="e" style="display:none">Saudia Airlines exceeded permitted emissions by 34.2% – immediate action required for Kingdom NDC compliance</span></div><div class="afoot"><span class="aco"><span class="a">الخطوط الجوية العربية السعودية</span><span class="e" style="display:none">Saudia Airlines</span></span><span class="atime"><span class="a">منذ 23 دقيقة</span><span class="e" style="display:none">23 min ago</span></span><span class="aact"><span class="a">اتخاذ إجراء</span><span class="e" style="display:none">Take Action</span></span></div></div></div>
+    <div class="al cr"><div class="asev" style="background:var(--r2);color:var(--red)">!</div><div><div class="atit"><span class="a">توقع إخفاق 6 شركات في أهداف NDC 2030</span><span class="e" style="display:none">6 Companies Projected to Miss 2030 NDC Targets</span></div><div class="adesc"><span class="a">بالاتجاه الحالي تُخفق 6 شركات في تحقيق أهداف خفض الانبعاثات لـ 2030 دون تدخل استراتيجي خلال 60 يوماً</span><span class="e" style="display:none">At current trajectory, 6 companies will miss 2030 emission reduction targets without strategic intervention within 60 days</span></div><div class="afoot"><span class="aco"><span class="a">متعدد الشركات</span><span class="e" style="display:none">Multiple Companies</span></span><span class="atime"><span class="a">منذ ساعة</span><span class="e" style="display:none">1h ago</span></span><span class="aact"><span class="a">عرض التحليل</span><span class="e" style="display:none">View Analysis</span></span></div></div></div>
+    <div class="al cr"><div class="asev" style="background:var(--r2);color:var(--red)">!</div><div><div class="atit"><span class="a">انقطاع مصدر البيانات الحكومي البيئي</span><span class="e" style="display:none">Government Environmental Data Source Down</span></div><div class="adesc"><span class="a">انقطع الاتصال بقواعد بيانات وزارة البيئة والمياه والزراعة منذ 3 ساعات – يؤثر على دقة تقارير الامتثال</span><span class="e" style="display:none">Connection to Ministry of Environment databases lost for 3 hours – affecting compliance report accuracy</span></div><div class="afoot"><span class="aco"><span class="a">مركز البيانات</span><span class="e" style="display:none">Data Centre</span></span><span class="atime"><span class="a">منذ 3 ساعات</span><span class="e" style="display:none">3h ago</span></span><span class="aact"><span class="a">إعادة الاتصال</span><span class="e" style="display:none">Reconnect</span></span></div></div></div>
+    <div class="al wn"><div class="asev" style="background:var(--a2);color:var(--amb)">&#9651;</div><div><div class="atit"><span class="a">غياب تقارير الإفصاح الكربوني الفصلية</span><span class="e" style="display:none">Missing Quarterly Carbon Disclosure Reports</span></div><div class="adesc"><span class="a">لم ترفع 3 شركات تقارير الإفصاح الكربوني الفصلية: شركة معادن السعودية &bull; مجمع جبيل الصناعي &bull; شركة المياه الوطنية</span><span class="e" style="display:none">3 companies missing reports: Saudi Arabian Mining (Ma'aden) &bull; Jubail Industrial Complex &bull; National Water Company</span></div><div class="afoot"><span class="aco">3 <span class="a">شركات</span><span class="e" style="display:none">companies</span></span><span class="atime"><span class="a">الموعد: 3 أيام</span><span class="e" style="display:none">Due in 3 days</span></span><span class="aact"><span class="a">إرسال تذكير</span><span class="e" style="display:none">Send Reminder</span></span></div></div></div>
+    <div class="al wn"><div class="asev" style="background:var(--a2);color:var(--amb)">&#9651;</div><div><div class="atit"><span class="a">ارتفاع انبعاثات الميثان لدى الشركة السعودية للصناعات الأساسية</span><span class="e" style="display:none">SABIC Methane Emissions Spike Detected</span></div><div class="adesc"><span class="a">رصدت أجهزة الاستشعار ارتفاعاً 18.3% في انبعاثات الميثان بمنشآت سابك مقارنةً بالشهر الماضي، يتجاوز حد الإنذار المبكر</span><span class="e" style="display:none">Sensors detected 18.3% methane emissions increase at SABIC facilities vs. last month, exceeding early warning threshold</span></div><div class="afoot"><span class="aco"><span class="a">الشركة السعودية للصناعات الأساسية</span><span class="e" style="display:none">SABIC</span></span><span class="atime"><span class="a">منذ 6 ساعات</span><span class="e" style="display:none">6h ago</span></span><span class="aact"><span class="a">تحقيق</span><span class="e" style="display:none">Investigate</span></span></div></div></div>
+    <div class="al wn"><div class="asev" style="background:var(--a2);color:var(--amb)">&#9651;</div><div><div class="atit"><span class="a">تراجع مؤشر الاستدامة لمجمع جبيل الصناعي</span><span class="e" style="display:none">Jubail Industrial Complex Sustainability Index Decline</span></div><div class="adesc"><span class="a">تراجع مؤشر الاستدامة الكربوني لمجمع جبيل الصناعي 8 نقاط هذا الربع – يستوجب مراجعة خطة التحسين المعتمدة</span><span class="e" style="display:none">Carbon sustainability index dropped 8 points this quarter – requires review of approved improvement plan</span></div><div class="afoot"><span class="aco"><span class="a">مجمع جبيل الصناعي</span><span class="e" style="display:none">Jubail Industrial Complex</span></span><span class="atime"><span class="a">اليوم</span><span class="e" style="display:none">Today</span></span><span class="aact"><span class="a">مراجعة</span><span class="e" style="display:none">Review</span></span></div></div></div>
+    <div class="al inf"><div class="asev" style="background:var(--b2);color:var(--blu)">i</div><div><div class="atit"><span class="a">نيوم تُسجّل أدنى كثافة كربونية في المحفظة</span><span class="e" style="display:none">NEOM Records Lowest Carbon Intensity in Portfolio</span></div><div class="adesc"><span class="a">سجّلت نيوم كثافة كربونية 0.04 tCO₂/MSAR وهي الأدنى في المحفظة، مما يُؤكد نجاح نموذجها كمدينة منخفضة الكربون</span><span class="e" style="display:none">NEOM recorded 0.04 tCO₂/MSAR carbon intensity – lowest in portfolio, confirming success of its low-carbon city model</span></div><div class="afoot"><span class="aco">NEOM</span><span class="atime"><span class="a">أمس</span><span class="e" style="display:none">Yesterday</span></span></div></div></div>
+    <div class="al inf"><div class="asev" style="background:var(--b2);color:var(--blu)">i</div><div><div class="atit"><span class="a">اكتمل تحديث بيانات الانبعاثات – يناير 2026</span><span class="e" style="display:none">January 2026 Emissions Data Update Completed</span></div><div class="adesc"><span class="a">تم تحديث بيانات انبعاثات يناير 2026 لجميع الشركات الـ 47. الإجمالي: 487.3 MTCO₂e – انخفاض 2.1% مقارنةً بديسمبر 2025</span><span class="e" style="display:none">January 2026 emissions data updated for all 47 subsidiaries. Total: 487.3 MTCO₂e – 2.1% decrease vs December 2025</span></div><div class="afoot"><span class="aco"><span class="a">النظام</span><span class="e" style="display:none">System</span></span><span class="atime">1 فبراير 2026</span></div></div></div>
+  </div>
+</div>
+
+<!-- ===== SETTINGS ===== -->
+<div id="s-settings" class="screen">
+  <div class="phd"><div><div class="ptit"><span class="a">إعدادات المنصة والإدارة</span><span class="e" style="display:none">Platform Settings & Administration</span></div><div class="psub"><span class="a">إدارة المنصة والمستخدمين وتهيئة مؤشرات قياس الكربون</span><span class="e" style="display:none">Manage platform, users and carbon measurement KPIs</span></div></div></div>
+  <div class="sl">
+    <div class="snv">
+      <div class="sni on"><span class="a">الإعدادات العامة</span><span class="e" style="display:none">General</span></div>
+      <div class="sni"><span class="a">إدارة المستخدمين</span><span class="e" style="display:none">Users</span></div>
+      <div class="sni"><span class="a">المنظمات</span><span class="e" style="display:none">Organizations</span></div>
+      <div class="sni"><span class="a">مؤشرات KPI</span><span class="e" style="display:none">KPI Config</span></div>
+      <div class="sni"><span class="a">تقارير ESG</span><span class="e" style="display:none">ESG Reports</span></div>
+      <div class="sni"><span class="a">قواعد التنبيهات</span><span class="e" style="display:none">Alert Rules</span></div>
+      <div class="sni"><span class="a">الأمان</span><span class="e" style="display:none">Security</span></div>
+    </div>
+    <div class="sp">
+      <div class="sp-s">
+        <div class="sp-t"><span class="a">الإعدادات العامة</span><span class="e" style="display:none">General Settings</span></div>
+        <div class="sp-r"><div><div class="spl"><span class="a">التحديث التلقائي للبيانات</span><span class="e" style="display:none">Auto Data Refresh</span></div><div class="spd"><span class="a">تحديث بيانات الكربون كل 5 دقائق</span><span class="e" style="display:none">Refresh carbon data every 5 minutes</span></div></div><div class="tgl on" onclick="this.classList.toggle('on')"><div class="tglk"></div></div></div>
+        <div class="sp-r"><div><div class="spl"><span class="a">تنبيهات البريد الإلكتروني</span><span class="e" style="display:none">Email Alerts</span></div><div class="spd"><span class="a">إرسال تنبيهات الأحداث الكربونية الحرجة</span><span class="e" style="display:none">Send critical carbon event alerts</span></div></div><div class="tgl on" onclick="this.classList.toggle('on')"><div class="tglk"></div></div></div>
+        <div class="sp-r"><div><div class="spl"><span class="a">التقارير الشهرية التلقائية</span><span class="e" style="display:none">Monthly Auto-Reports</span></div><div class="spd"><span class="a">إنشاء تقارير ESG تلقائياً شهرياً</span><span class="e" style="display:none">Auto-generate ESG reports monthly</span></div></div><div class="tgl on" onclick="this.classList.toggle('on')"><div class="tglk"></div></div></div>
+        <div class="sp-r"><div><div class="spl"><span class="a">الصلاحيات متعددة المستويات</span><span class="e" style="display:none">Multi-Level Access</span></div><div class="spd"><span class="a">تمكين مستويات متعددة من الوصول</span><span class="e" style="display:none">Enable multiple access levels</span></div></div><div class="tgl on" onclick="this.classList.toggle('on')"><div class="tglk"></div></div></div>
+        <div class="sp-r"><div><div class="spl"><span class="a">محرك التحليلات التنبؤية</span><span class="e" style="display:none">Predictive Analytics Engine</span></div><div class="spd"><span class="a">تفعيل التحليلات الكربونية التنبؤية</span><span class="e" style="display:none">Enable predictive carbon analytics</span></div></div><div class="tgl" onclick="this.classList.toggle('on')"><div class="tglk"></div></div></div>
+      </div>
+      <div style="display:flex;gap:9px;padding-top:6px">
+        <button class="btn-p"><span class="a">حفظ التغييرات</span><span class="e" style="display:none">Save Changes</span></button>
+        <button class="btn-s"><span class="a">إلغاء</span><span class="e" style="display:none">Cancel</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main></div></div>
+
+<script>
+/* Codex repair layer: restores subsidiary drilldown, fixed chart sizing, and current top-three ranking. */
+(function(){
+  var MARJA_COS=[
+    {id:'sec',na:'شركة الكهرباء السعودية',ne:'Saudi Electricity Company',sa:'الطاقة الكهربائية',se:'Electric Power',em:112.4,st:'at',esg:61,tr:'up',ri:'high',pr:48},
+    {id:'aramco',na:'أرامكو السعودية',ne:'Saudi Aramco',sa:'النفط والغاز والتكرير',se:'Oil, Gas & Refining',em:68.5,st:'on',esg:72,tr:'dn',ri:'low',pr:87},
+    {id:'sabic',na:'الشركة السعودية للصناعات الأساسية',ne:'SABIC',sa:'البتروكيماويات والكيماويات',se:'Petrochemicals & Chemicals',em:67.3,st:'at',esg:58,tr:'fl',ri:'med',pr:62},
+    {id:'jubail',na:'مجمع جبيل الصناعي',ne:'Jubail Industrial Complex',sa:'الصناعة التحويلية والبتروكيماويات',se:'Industrial & Petrochemicals',em:45.2,st:'cr',esg:41,tr:'up',ri:'high',pr:29},
+    {id:'saudia',na:'الخطوط الجوية العربية السعودية',ne:'Saudia Airlines',sa:'النقل الجوي',se:'Aviation',em:38.9,st:'cr',esg:44,tr:'up',ri:'crit',pr:31},
+    {id:'maaden',na:'شركة معادن السعودية',ne:"Saudi Arabian Mining (Ma'aden)",sa:'التعدين والمعادن',se:'Mining & Minerals',em:28.5,st:'cr',esg:47,tr:'up',ri:'high',pr:38},
+    {id:'water',na:'شركة المياه الوطنية',ne:'National Water Company',sa:'المياه والبيئة',se:'Water & Environment',em:18.6,st:'at',esg:63,tr:'fl',ri:'med',pr:58},
+    {id:'acwa',na:'أكوا باور',ne:'ACWA Power',sa:'إنتاج الطاقة والمياه',se:'Power & Water',em:5.2,st:'on',esg:84,tr:'dn',ri:'low',pr:91},
+    {id:'stc',na:'الاتصالات السعودية - stc',ne:'stc (Saudi Telecom)',sa:'الاتصالات والتقنية',se:'Telecom & Technology',em:4.8,st:'on',esg:88,tr:'dn',ri:'low',pr:94},
+    {id:'hotls',na:'فنادق صندوق الاستثمارات العامة',ne:'PIF Hotels Portfolio',sa:'الضيافة والسياحة',se:'Hospitality & Tourism',em:3.4,st:'at',esg:69,tr:'fl',ri:'low',pr:71},
+    {id:'neom',na:'نيوم',ne:'NEOM',sa:'المدن والمجتمعات الذكية',se:'Smart Cities',em:2.1,st:'on',esg:91,tr:'dn',ri:'low',pr:97},
+    {id:'qiddiya',na:'القدية',ne:'Qiddiya Investment Company',sa:'الترفيه والثقافة والرياضة',se:'Entertainment, Culture & Sport',em:1.8,st:'on',esg:89,tr:'dn',ri:'low',pr:95}
+  ];
+  window.LANG=window.LANG||'ar';
+  var CHS={};
+  var GC={grid:'rgba(0,0,0,0.06)',txt:'#7589A0',font:{size:10.5,family:"'Segoe UI',Tahoma,Arial,sans-serif"}};
+  function destroyChart(id){if(CHS[id]){CHS[id].destroy();delete CHS[id];}}
+  function makeChart(id,type,data,opts){
+    destroyChart(id);
+    var canvas=document.getElementById(id);
+    if(!canvas||typeof Chart==='undefined')return;
+    CHS[id]=new Chart(canvas.getContext('2d'),{
+      type:type,
+      data:data,
+      options:Object.assign({
+        responsive:true,
+        maintainAspectRatio:false,
+        animation:{duration:420},
+        resizeDelay:120,
+        plugins:{tooltip:{mode:type==='line'?'index':'nearest',intersect:false},legend:{labels:{color:GC.txt,font:GC.font,boxWidth:11,padding:10}}}
+      },opts||{})
+    });
+  }
+  window.setLang=function(l){
+    window.LANG=l;
+    document.documentElement.lang=l;
+    document.documentElement.dir=l==='ar'?'rtl':'ltr';
+    document.querySelectorAll('.a').forEach(function(e){e.style.display=l==='ar'?'':'none';});
+    document.querySelectorAll('.e').forEach(function(e){e.style.display=l==='en'?'':'none';});
+    document.getElementById('lb-ar')?.classList.toggle('on',l==='ar');
+    document.getElementById('lb-en')?.classList.toggle('on',l==='en');
+    window.renderTbl();
+  };
+  window.go=function(id,navEl){
+    document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+    document.querySelectorAll('.nav').forEach(function(n){n.classList.remove('on');});
+    var sc=document.getElementById('s-'+id);
+    if(sc)sc.classList.add('active');
+    if(navEl)navEl.classList.add('on');
+    else{
+      var m={'dashboard':0,'subs':1,'gap':2,'goals':3,'esg':4,'data':5,'alerts':6,'settings':7,'co-sec':1,'co-aramco':1,'co-sabic':1};
+      var ni=document.querySelectorAll('.nav');
+      if(m[id]!==undefined&&ni[m[id]])ni[m[id]].classList.add('on');
+    }
+    if(id==='dashboard')setTimeout(window.initDash,40);
+    if(id==='gap')setTimeout(window.initGap,40);
+    if(id==='subs')window.renderTbl();
+  };
+  window.renderTbl=function(){
+    var q=(document.getElementById('srch')?.value||'').toLowerCase().trim();
+    var list=MARJA_COS.filter(function(c){return !q||c.na.toLowerCase().includes(q)||c.ne.toLowerCase().includes(q)||c.sa.toLowerCase().includes(q)||c.se.toLowerCase().includes(q);});
+    var stH={on:'b-on',at:'b-at',cr:'b-cr'},stA={on:'على المسار',at:'يحتاج انتباهاً',cr:'حالة حرجة'},stE={on:'On Track',at:'At Risk',cr:'Critical'};
+    var riH={low:'rl',med:'rm',high:'rh',crit:'rh'},riA={low:'منخفض',med:'متوسط',high:'مرتفع',crit:'حرج'},riE={low:'Low',med:'Medium',high:'High',crit:'Critical'};
+    var trS={dn:'&#9660;',up:'&#9650;',fl:'&#8594;'},trC={dn:'color:var(--g1)',up:'color:var(--red)',fl:'color:var(--amb)'};
+    var pc=function(p){return p>=80?'var(--g1)':p>=55?'var(--amb)':'var(--red)';};
+    var rows=list.map(function(c){
+      return '<tr onclick="openCo(\''+c.id+'\')" style="cursor:pointer">'+
+        '<td><div class="cnm"><span class="a">'+c.na+'</span><span class="e" style="display:'+(window.LANG==='en'?'':'none')+'">'+c.ne+'</span></div></td>'+
+        '<td><strong style="font-size:13.5px;color:var(--navy)">'+c.em+'</strong> <span style="font-size:9.5px;color:var(--t3)">MT</span></td>'+
+        '<td><span class="bdg '+stH[c.st]+'"><span class="a">'+stA[c.st]+'</span><span class="e" style="display:'+(window.LANG==='en'?'':'none')+'">'+stE[c.st]+'</span></span></td>'+
+        '<td><strong style="font-size:13.5px;color:'+(c.esg>=80?'var(--g1)':c.esg>=60?'var(--amb)':'var(--red)')+'">'+c.esg+'</strong><span style="font-size:9.5px;color:var(--t3)">/100</span></td>'+
+        '<td><span style="font-size:15px;font-weight:700;'+trC[c.tr]+'">'+trS[c.tr]+'</span></td>'+
+        '<td><span class="'+riH[c.ri]+'"><span class="a">'+riA[c.ri]+'</span><span class="e" style="display:'+(window.LANG==='en'?'':'none')+'">'+riE[c.ri]+'</span></span></td>'+
+        '<td><div style="display:flex;align-items:center;gap:6px"><strong style="font-size:11.5px;color:'+pc(c.pr)+'">'+c.pr+'%</strong><div class="pb"><div class="pbf" style="width:'+c.pr+'%;background:'+pc(c.pr)+'"></div></div></div></td>'+
+        '<td style="text-align:center"><span style="color:var(--g1);font-weight:700;font-size:14px">&#8592;</span></td></tr>';
+    }).join('');
+    var tb=document.getElementById('co-tbl');
+    if(tb)tb.innerHTML=rows;
+  };
+  window.openCo=function(id){
+    if(['sec','aramco','sabic'].includes(id)){
+      window.go('co-'+id,null);
+      setTimeout(function(){window.initCoCharts(id);},80);
+      window.scrollTo({top:0,behavior:'smooth'});
+      return;
+    }
+    var c=MARJA_COS.find(function(x){return x.id===id;});
+    if(c)alert(window.LANG==='ar'?'سيتم تفعيل التحليل التفصيلي لـ '+c.na+' في النسخة الرسمية من المنصة':'Detailed analysis for '+c.ne+' will be available in the official platform release');
+  };
+  window.initDash=function(){
+    var yrs=['2020','2021','2022','2023','2024','2025','2026','2027','2028','2029','2030'];
+    makeChart('ch-ems','line',{labels:yrs,datasets:[
+      {label:window.LANG==='ar'?'الفعلي':'Actual',data:[558,540,520,508,487,476,465,null,null,null,null],borderColor:'#1A6B3C',backgroundColor:'rgba(26,107,60,0.07)',borderWidth:2.5,pointBackgroundColor:'#1A6B3C',pointRadius:[3,3,3,3,3,3,6,0,0,0,0],tension:0.35,fill:true},
+      {label:window.LANG==='ar'?'هدف NDC':'NDC Target',data:[558,535,505,475,445,415,395,370,345,315,280],borderColor:'#9E7520',borderWidth:2,borderDash:[6,4],pointRadius:0,tension:0.35},
+      {label:window.LANG==='ar'?'المتوقع':'Projected',data:[null,null,null,null,null,null,465,455,448,440,432],borderColor:'#B52B2B',borderWidth:1.8,borderDash:[3,3],pointRadius:0,tension:0.35}
+    ]},{scales:{x:{grid:{color:GC.grid},ticks:{color:GC.txt,font:GC.font}},y:{grid:{color:GC.grid},ticks:{color:GC.txt,font:GC.font,callback:function(v){return v+' MT';}},min:200}}});
+    makeChart('ch-sec','doughnut',{labels:['Energy / الطاقة','Transport / النقل','Industry / الصناعة','Buildings / المباني','Other / أخرى'],datasets:[{data:[43,18,24,9,6],backgroundColor:['#1A6B3C','#B52B2B','#9E6A00','#1655A0','#6B4CA8'],borderWidth:2,borderColor:'#fff',hoverOffset:5}]},{cutout:'66%',plugins:{legend:{position:'bottom',labels:{color:GC.txt,font:{size:10,family:GC.font.family},padding:9,boxWidth:10}}}});
+    makeChart('ch-top','bar',{labels:['الكهرباء','أرامكو','سابك','جبيل','سعودية','معادن','المياه'],datasets:[{data:[112.4,68.5,67.3,45.2,38.9,28.5,18.6],backgroundColor:['#9E6A00','#1A6B3C','#9E6A00','#B52B2B','#B52B2B','#B52B2B','#9E6A00'],borderRadius:3}]},{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{grid:{color:GC.grid},ticks:{color:GC.txt,font:GC.font,callback:function(v){return v+' MT';}}},y:{grid:{display:false},ticks:{color:GC.txt,font:{size:10,family:GC.font.family}}}}});
+  };
+  window.initGap=function(){
+    var q=['Q1 22','Q2 22','Q3 22','Q4 22','Q1 23','Q2 23','Q3 23','Q4 23','Q1 24','Q2 24','Q3 24','Q4 24','Q1 25','Q2 25','Q3 25','Q4 25','Q1 26'];
+    makeChart('ch-gapln','line',{labels:q,datasets:[
+      {label:'Actual',data:[540,537,530,522,518,510,506,499,495,489,487,487,483,480,477,476,465],borderColor:'#1A6B3C',backgroundColor:'rgba(26,107,60,0.06)',borderWidth:2.5,fill:true,tension:0.3,pointRadius:2,pointBackgroundColor:'#1A6B3C'},
+      {label:'Target',data:[535,524,514,504,494,479,467,454,443,431,419,407,396,385,375,365,355],borderColor:'#9E7520',borderWidth:2,borderDash:[5,4],tension:0.3,pointRadius:0}
+    ]},{scales:{x:{grid:{color:GC.grid},ticks:{color:GC.txt,font:{size:9,family:GC.font.family},maxRotation:45}},y:{grid:{color:GC.grid},ticks:{color:GC.txt,font:GC.font,callback:function(v){return v+' MT';}}}}});
+    makeChart('ch-gapbr','bar',{labels:['الخطوط الجوية العربية السعودية','مجمع جبيل الصناعي','شركة الكهرباء السعودية','شركة معادن السعودية','الشركة السعودية للصناعات الأساسية','شركة المياه الوطنية','فنادق صندوق الاستثمارات العامة'],datasets:[{data:[34.2,28.8,22.4,18.9,14.3,9.7,6.2],backgroundColor:['#B52B2B','#B52B2B','#9E6A00','#B52B2B','#9E6A00','#9E6A00','#1A6B3C'],borderRadius:3}]},{plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{color:GC.txt,font:{size:9,family:GC.font.family},maxRotation:35,minRotation:0,autoSkip:false}},y:{grid:{color:GC.grid},ticks:{color:GC.txt,font:GC.font,callback:function(v){return v+'%';}},max:40}}});
+  };
+  window.initCoCharts=function(id){
+    var charts={
+      sec:{trend:'ch-sec-trend',sector:'ch-sec-sec',color:'#9E6A00',actual:[106,107,108,110,111,112,112.4,null,null,null,null],target:[106,103,99,95,91,87,83,79,74,69,62],projected:[null,null,null,null,null,null,112.4,109,104,99,94],labels:['Oil-fired Plants','Gas Turbines','Combined Cycle','Grid & Ops'],sectorData:[52.3,38.7,15.7,5.7]},
+      aramco:{trend:'ch-ar-trend',sector:'ch-ar-sec',color:'#1A6B3C',actual:[72.1,70.4,66.0,67.4,68.5,68.5,68.5,null,null,null,null],target:[72,70,68,66,64,61,58,55,52,49,46],projected:[null,null,null,null,null,null,68.5,67.2,65.8,64.1,62.8],labels:['Scope 1 Operations','Scope 2 Energy','Upstream Methane','Logistics'],sectorData:[56.1,12.4,0.7,4.6]},
+      sabic:{trend:'ch-sab-trend',sector:'ch-sab-sec',color:'#9E6A00',actual:[64,65,66,67,67.0,67.3,67.3,null,null,null,null],target:[64,62,59,56,53,50,47,43,39,35,30],projected:[null,null,null,null,null,null,67.3,64,60,56,52],labels:['Basic Chemicals','Polymers & Resins','Performance Chems','Fertilizers','Metals'],sectorData:[28,18,12,6,3.3]}
+    }[id];
+    if(!charts)return;
+    var yrs=['2020','2021','2022','2023','2024','2025','2026','2027','2028','2029','2030'];
+    makeChart(charts.trend,'line',{labels:yrs,datasets:[
+      {label:'Actual',data:charts.actual,borderColor:charts.color,backgroundColor:charts.color+'18',borderWidth:2.5,fill:true,tension:0.35,pointRadius:[3,3,3,3,3,3,5,0,0,0,0],pointBackgroundColor:charts.color},
+      {label:'2030 Target Path',data:charts.target,borderColor:'#1A6B3C',borderWidth:1.8,borderDash:[5,4],pointRadius:0,tension:0.35},
+      {label:'Projected',data:charts.projected,borderColor:'#B52B2B',borderWidth:1.5,borderDash:[3,3],pointRadius:0,tension:0.35}
+    ]},{scales:{x:{grid:{color:GC.grid},ticks:{color:GC.txt,font:GC.font}},y:{grid:{color:GC.grid},ticks:{color:GC.txt,font:GC.font,callback:function(v){return v+' MT';}},beginAtZero:false}}});
+    makeChart(charts.sector,'bar',{labels:charts.labels,datasets:[{data:charts.sectorData,backgroundColor:['#B52B2B','#9E6A00','#9E7520','#2E7AB5','#6B4CA8'],borderRadius:3,label:'MTCO2e'}]},{plugins:{legend:{display:false},tooltip:{callbacks:{afterLabel:function(ctx){return ctx.dataIndex===0?'Highest footprint sector':ctx.dataIndex===charts.sectorData.length-1?'Lowest footprint sector':'';}}}},scales:{x:{grid:{display:false},ticks:{color:GC.txt,font:{size:9,family:GC.font.family},maxRotation:0,autoSkip:false}},y:{grid:{color:GC.grid},ticks:{color:GC.txt,font:GC.font,callback:function(v){return v+' MT';}}}}});
+  };
+  window.addEventListener('load',function(){setTimeout(function(){window.initDash();window.renderTbl();},120);});
+})();
+</script>
+</body>
+</html>
+
+
